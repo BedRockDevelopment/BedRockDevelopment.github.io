@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BedRock Pocket - Notícias, economia, política, tecnologia, espiritualidade, +18 e ferramentas exclusivas.">
+    <title>BedRock Pocket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f9f9f9;
+            --text-color: #222;
+            --accent: #1e90ff;
+            --card-bg: #ffffff;
+            --border-color: #eee;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        /* A rolagem principal pertence ao elemento raiz nos navegadores modernos. */
+        html {
+            scrollbar-color: #666 #333;
+            scrollbar-width: thin;
+        }
+        body {
+            font-family: 'Roboto', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            min-height: 100vh;
+            scrollbar-color: #666 #333;
+            scrollbar-width: thin;
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track {
+            background: #333;
+        }
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 10px;
+        }
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        body.dark {
+            --bg-color: #0a0a0a;
+            --text-color: #e0e0e0;
+            --card-bg: #1f1f1f;
+            --border-color: #333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        body.reading {
+            --bg-color: #f5f5dc;
+            --text-color: #222;
+            --card-bg: #fffacd;
+            --border-color: #d2b48c;
+        }
+        body.light {
+            --bg-color: #f9f9f9;
+            --text-color: #222;
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        img, iframe, canvas { max-width: 100%; height: auto; display: block; }
+        header {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 20px;
+            gap: 12px;
+            background-color: var(--bg-color);
+            scrollbar-color: #666 #333;
+            scrollbar-width: thin;
+            scroll-snap-type: x mandatory;
+        }
+        .carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .carousel::-webkit-scrollbar-track {
+            background: #333;
+        }
+        .carousel::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 10px;
+        }
+        .carousel::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .carousel button {
+            flex: 0 0 auto;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            scroll-snap-align: start;
+            white-space: nowrap;
+        }
+        .carousel button:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+        .carousel .originals { background: linear-gradient(135deg, #FFD700, #ffaa00); color: #000; }
+        .carousel .economy { background: linear-gradient(135deg, #4ade80, #22c55e); }
+        .carousel .news { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+        .carousel .politics { background: linear-gradient(135deg, #c4a484, #8d6e63); }
+        .carousel .spirituality { background: linear-gradient(135deg, #a1a1aa, #71717a); }
+        .carousel .technology { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .carousel .nsfw { background: linear-gradient(135deg, #f87171, #ef4444); }
+        .carousel .code-generator { background: linear-gradient(135deg, #fb923c, #f97316); }
+        .carousel .market { background: linear-gradient(135deg, #4ade80, #22c55e); }
+        .carousel .general-media { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .section-header {
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            margin: 10px 0 18px;
+            color: #666;
+        }
+        .highlights-container, .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+        .highlight-item, .preview-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .highlight-item:hover, .preview-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        .preview-item { cursor: pointer; }
+        .highlight-item h3, .preview-item h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .highlight-item p, .preview-item p {
+            color: #666;
+            font-size: 15px;
+        }
+        #content {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin: 0 0 20px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 60vh;
+        }
+        #content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        #content.hidden {
+            display: none;
+        }
+        #content .back-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        #section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 12px;
+        }
+        .article {
+            margin-bottom: 42px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .article:last-child { border-bottom: none; padding-bottom: 0; }
+        .article-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-color);
+        }
+        .article-image {
+            border-radius: 12px;
+            margin: 18px 0;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+        .collapsible {
+            width: 100%;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid #ffffff;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            margin: 12px 0;
+            transition: all 0.25s ease;
+        }
+        .collapsible:hover, .collapsible.active {
+            background: var(--accent);
+            color: white;
+        }
+        .content {
+            display: none;
+            padding: 18px 22px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 8px;
+        }
+        .content.show { display: block; }
+        .update-button, .theme-button {
+            position: fixed;
+            bottom: 22px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1100;
+            transition: all 0.3s ease;
+        }
+        .update-button {
+            left: 22px;
+            background: #22c55e;
+            color: white;
+        }
+        .theme-button {
+            right: 22px;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+        .update-button:hover, .theme-button:hover {
+            transform: scale(1.08);
+        }
+        .theme-menu {
+            position: fixed;
+            bottom: 78px;
+            right: 22px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1200;
+        }
+        .theme-menu button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            width: 92%;
+            max-width: 820px;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            font-size: 48px;
+            color: white;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .video-thumbnails {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 12px 0;
+        }
+        .video-thumbnail {
+            width: 160px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        .nsfw-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .nsfw-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .code-input {
+            width: 100%;
+            max-width: 620px;
+            padding: 16px;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin: 12px auto;
+            display: block;
+        }
+        .generate-button {
+            background: #1e90ff;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .code-box {
+            background: #1a1a1a;
+            color: #0f0;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: ui-monospace, monospace;
+            overflow-x: auto;
+            white-space: pre;
+            margin-top: 20px;
+        }
+        .market-buttons button {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            color: var(--text-color);
+            padding: 10px 16px;
+            margin: 6px;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+        @media (max-width: 640px) {
+            .carousel button { padding: 10px 16px; font-size: 14px; }
+            .highlights-container, .preview-container { grid-template-columns: 1fr; }
+            header h1 { font-size: 22px; }
+        }
+
+        /* NOVO: Cores dos detalhes variam conforme a cor do botão da seção */
+        #content[data-section="originals+"] { --accent: #ffaa00; }
+        #content[data-section="economy"] { --accent: #22c55e; }
+        #content[data-section="news"] { --accent: #3b82f6; }
+        #content[data-section="politics"] { --accent: #8d6e63; }
+        #content[data-section="spirituality"] { --accent: #71717a; }
+        #content[data-section="technology"] { --accent: #7c3aed; }
+        #content[data-section="nsfw"] { --accent: #ef4444; }
+        #content[data-section="code-generator"] { --accent: #f97316; }
+        #content[data-section="market"] { --accent: #22c55e; }
+        #content[data-section="general-media"] { --accent: #0ea5e9; }
+
+        #content .collapsible {
+            border-color: var(--accent);
+        }
+        #content .collapsible:hover, #content .collapsible.active {
+            background: var(--accent) !important;
+            color: white !important;
+        }
+        #content a {
+            color: var(--accent) !important;
+        }
+        #content .back-btn {
+            color: var(--accent) !important;
+        }
+        #section-title {
+            border-bottom-color: var(--accent) !important;
+        }
+        .highlight-item > .article-image, .article-image { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; }
+        .video-thumbnail img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; }
+        #youtubePlayer iframe { width:100%; height:auto; aspect-ratio:16/9; }
+        .nsfw-container { grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); }
+    </style>
+
+<!-- BEGIN BEDROCK AIGENERALCHAT CSS -->
+<style>
+/* Integração AIGeneralChat: os estilos originais permanecem acima. */
+.carousel .ai-general-chat { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+#aigeneralchat-panel[hidden] { display: none !important; }
+#aigeneralchat-panel {
+    position: fixed; z-index: 3000; inset: 0;
+    background: var(--bg-color, #000); display: grid; place-items: center;
+    padding: 0; overscroll-behavior: contain; overflow: hidden;
+}
+.aigeneralchat-phone {
+    width: min(100%, 760px); height: 100%;
+    background: #000; border: 0; border-radius: 0;
+    overflow: hidden; display: flex; flex-direction: column;
+    color: #fff; position: relative;
+}
+.aigeneralchat-topbar {
+    display: contents;
+}
+.aigeneralchat-topbar strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.aigeneralchat-back {
+    position: absolute; top: 7px; left: 7px; z-index: 20;
+    width: 30px; height: 30px; min-height: 30px; padding: 0;
+    border: 0; border-radius: 8px; background: transparent;
+    color: #fff; font: 500 22px Arial, sans-serif; cursor: pointer;
+}
+.aigeneralchat-back:focus-visible, .ai-general-chat:focus-visible {
+    outline: 3px solid #c4b5fd; outline-offset: 3px;
+}
+.aigeneralchat-frame-wrap { flex: 1; min-height: 0; position: relative; }
+#aigeneralchat-frame {
+    width: 100%; height: 100%; max-width: none; display: block;
+    border: 0; background: #000;
+}
+.aigeneralchat-loading {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: #000; color: #c4b5fd; margin: 0; text-align: center;
+    padding: 20px; pointer-events: none;
+}
+.aigeneralchat-loading[hidden] { display: none; }
+@media (max-width: 760px) { .aigeneralchat-phone { width: 100%; } }
+</style>
+<!-- END BEDROCK AIGENERALCHAT CSS -->
+</head>
+<body>
+<!-- /Código Smoke V3 Modificado/ -->
+<script>
+    (function() {
+        var a = 'F12', b = 'I', c = 'Generative Model', d = 'Mensagem de boas-vindas', e = 'Outra mensagem informativa';
+    
+        if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    
+        // Função para detectar se é dispositivo móvel
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+    
+        // Bloqueia o clique direito apenas no desktop
+        document.addEventListener('contextmenu', function(e) {
+            if (!isMobile()) {
+                e.preventDefault();
+            }
+        });
+        // Bloqueia F12 e Ctrl+Shift+I
+        document.onkeydown = function(e) {
+            if (e.key === a || (e.ctrlKey && e.shiftKey && e.key === b)) {
+                e.preventDefault();
+                alert('O uso das Ferramentas do Desenvolvedor não é permitido.');
+            }
+        };
+        // Permite a seleção de texto
+        document.onselectstart = function() { return true; };
+        // Ofusca partes do código-fonte
+        document.body.innerHTML = document.body.innerHTML
+            .replace(new RegExp(c, 'g'), 'Generative Model')
+            .replace(new RegExp(d, 'g'), 'Mensagem de boas-vindas')
+            .replace(new RegExp(e, 'g'), 'Outra mensagem informativa');
+    })();
+</script>
+<!-- /Fim Código Smoke V3 Modificado/ -->
+    <header>
+        <h1>BedRock Pocket</h1>
+    </header>
+    <div class="carousel">
+        <button class="originals" onclick="openSection('originals+')">Originals+</button>
+        <button class="economy" onclick="openSection('economy')">Economia</button>
+        <button id="aigeneralchat-button" class="ai-general-chat" type="button" onclick="openSection('aigeneralchat')" aria-controls="aigeneralchat-panel" aria-expanded="false">AIGeneralChat</button>
+        <button class="news" onclick="openSection('news')">Notícias</button>
+        <button class="politics" onclick="openSection('politics')">Política</button>
+        <button class="spirituality" onclick="openSection('spirituality')">Espiritualidade</button>
+        <button class="technology" onclick="openSection('technology')">Tecnologia</button>
+        <button class="nsfw" onclick="openSection('nsfw')">+18</button>
+        <button class="code-generator" onclick="openSection('code-generator')">Code Generator</button>
+        <button class="market" onclick="openSection('market')">Market</button>
+        <button class="general-media" onclick="openSection('general-media')">General Media</button>
+    </div>
+    <main>
+        <section id="content" class="hidden">
+            <button class="back-btn" onclick="closeContent()">← Voltar</button>
+            <h2 id="section-title"></h2>
+            <div id="section-content"></div>
+        </section>
+        <section class="highlights">
+            <div class="section-header">Destaques</div>
+            <div class="highlights-container" id="highlights-container"></div>
+        </section>
+        <section class="preview">
+            <div class="section-header">Explorar</div>
+            <div class="preview-container">
+                <div class="preview-item originals" onclick="openSection('originals+')">
+                    <h3>Originals+</h3>
+                    <p>Matérias Completas, Produções Exclusivas & Cursos, GrandBell Datacenter Pocket.</p>
+                </div>
+                <div class="preview-item economy" onclick="openSection('economy')">
+                    <h3>Economia</h3>
+                    <p>Gráfico de ações e últimas notícias econômicas.</p>
+                </div>
+                <div class="preview-item news" onclick="openSection('news')">
+                    <h3>Notícias</h3>
+                    <p>Principais manchetes do dia.</p>
+                </div>
+                <div class="preview-item politics" onclick="openSection('politics')">
+                    <h3>Política</h3>
+                    <p>Atualizações sobre votações e análises.</p>
+                </div>
+                <div class="preview-item spirituality" onclick="openSection('spirituality')">
+                    <h3>Espiritualidade</h3>
+                    <p>Textos e pregações inspiradoras.</p>
+                </div>
+                <div class="preview-item technology" onclick="openSection('technology')">
+                    <h3>Tecnologia</h3>
+                    <p>Inovações e pesquisas tecnológicas.</p>
+                </div>
+                <div class="preview-item nsfw" onclick="openSection('nsfw')">
+                    <h3>+18</h3>
+                    <p>Conteúdo adulto não explícito.</p>
+                </div>
+                <div class="preview-item code-generator" onclick="openSection('code-generator')">
+                    <h3>Code Generator</h3>
+                    <p>Gerador de código baseado em machine learning.</p>
+                </div>
+                <div class="preview-item market" onclick="openSection('market')">
+                    <h3>Market</h3>
+                    <p>Visualização de dados de mercado financeiro.</p>
+                </div>
+                <div class="preview-item general-media" onclick="openSection('general-media')">
+                    <h3>General Media</h3>
+                    <p>Feeds de mídia social e notícias gerais.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <button class="update-button" onclick="updateContent()">Atualizar</button>
+    <button class="theme-button" onclick="toggleThemeMenu()">Visualização</button>
+    <div class="theme-menu" id="themeMenu">
+        <button onclick="setTheme('dark')">Escuro</button>
+        <button onclick="setTheme('reading')">Leitura</button>
+        <button onclick="setTheme('light')">Claro</button>
+    </div>
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <div id="youtubePlayer"></div>
+        </div>
+    </div>
+    <script>
+/* Carregamento independente por fonte; uma falha não apaga as demais. */
+const PocketNews = (() => {
+    const sources = [{"id":"g1-economia","name":"G1","url":"https://g1.globo.com/rss/g1/economia/","home":"https://g1.globo.com/economia/","search":"site:g1.globo.com"},{"id":"cnn-economia","name":"CNN Brasil","url":"https://admin.cnnbrasil.com.br/feed/?category_name=economia","home":"https://www.cnnbrasil.com.br/economia/","search":"site:www.cnnbrasil.com.br"},{"id":"oeste","name":"Revista Oeste","url":"https://revistaoeste.com/feed/","home":"https://revistaoeste.com/","search":"site:revistaoeste.com"},{"id":"times","name":"Times Brasil","url":"https://timesbrasil.com.br/feed/","home":"https://timesbrasil.com.br/","search":"site:timesbrasil.com.br"},{"id":"jovempan","name":"Jovem Pan","url":"https://jovempan.com.br/feed","home":"https://jovempan.com.br/","search":"site:jovempan.com.br"},{"id":"uol","name":"UOL","url":"https://rss.home.uol.com.br/index.xml","home":"https://noticias.uol.com.br/","search":"site:noticias.uol.com.br"},{"id":"folha","name":"Folha de S.Paulo","url":"https://feeds.folha.uol.com.br/emcimadahora/rss091.xml","home":"https://www.folha.uol.com.br/","search":"site:www.folha.uol.com.br"},{"id":"oglobo","name":"O Globo","url":"https://oglobo.globo.com/rss/oglobo","home":"https://oglobo.globo.com/","search":"site:oglobo.globo.com"},{"id":"poder360","name":"Poder360","url":"https://www.poder360.com.br/feed/","home":"https://www.poder360.com.br/","search":"site:www.poder360.com.br"},{"id":"brasilparalelo","name":"Brasil Paralelo","url":"https://www.brasilparalelo.com.br/noticias/feed.xml","home":"https://www.brasilparalelo.com.br/noticias","search":"site:www.brasilparalelo.com.br"},{"id":"paulo","name":"Paulo Figueiredo Show","url":"https://paulofigueiredoshow.com/feed/","home":"https://paulofigueiredoshow.com/","search":"site:paulofigueiredoshow.com"},{"id":"gazeta","name":"Gazeta do Povo","url":"https://www.gazetadopovo.com.br/feed/rss/republica.xml","home":"https://www.gazetadopovo.com.br/politica/","search":"site:www.gazetadopovo.com.br"},{"id":"estadao","name":"Estadão","url":"https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/","home":"https://www.estadao.com.br/politica/","search":"site:www.estadao.com.br"},{"id":"canaltech","name":"Canaltech","url":"https://canaltech.com.br/rss/","home":"https://canaltech.com.br/","search":"site:canaltech.com.br"},{"id":"tecnoblog","name":"Tecnoblog","url":"https://tecnoblog.net/feed/","home":"https://tecnoblog.net/","search":"site:tecnoblog.net"},{"id":"tudocelular","name":"TudoCelular","url":"https://www.tudocelular.com/feed/","home":"https://www.tudocelular.com/","search":"site:www.tudocelular.com"}];
+    const groups = {
+        highlights: ['g1-economia', 'cnn-economia', 'oeste'],
+        economy: ['g1-economia', 'cnn-economia', 'oeste', 'times'],
+        news: ['jovempan', 'uol', 'folha', 'oglobo', 'oeste', 'brasilparalelo', 'paulo', 'gazeta'],
+        politics: ['poder360', 'oeste', 'brasilparalelo', 'paulo', 'gazeta', 'estadao'],
+        technology: ['canaltech', 'tecnoblog', 'tudocelular']
+    };
+    const sourceById = new Map(sources.map(source => [source.id, source]));
+    const views = new Map(), pending = new Map(), requestQueue = [];
+    const refreshDelay = 60000, maxArticleAge = 7 * 24 * 60 * 60 * 1000;
+    const maxConcurrentSources = 3;
+    let activeSources = 0, refreshTimer = null, requestSequence = 0;
+    let pageSuspended = false, wasPaused = false;
+
+    function safeURL(value) {
+        try {
+            const url = new URL(String(value));
+            return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : '';
+        } catch (_) { return ''; }
+    }
+    function plain(value) {
+        const template = document.createElement('template');
+        template.innerHTML = String(value || '');
+        template.content.querySelectorAll('script,style,iframe,object,embed').forEach(node => node.remove());
+        return (template.content.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    function normalize(item) {
+        const title = plain(item.title);
+        let link = safeURL(item.link);
+        // O feed da Folha inclui um redirecionador antes do endereço original.
+        if (link && new URL(link).hostname === 'redir.folha.com.br') {
+            const destination = link.match(/\*(https?:\/\/.+)$/);
+            if (destination) link = safeURL(destination[1]);
+        }
+        if (!title || !link) return null;
+        const markup = new DOMParser().parseFromString(String(item.description || '') + String(item.content || ''), 'text/html');
+        const embeddedImage = markup.querySelector('img');
+        const image = safeURL(item.image || embeddedImage?.getAttribute('src') || embeddedImage?.getAttribute('data-src'));
+        const timestamp = Date.parse(item.pubDate || '');
+        // Data ausente, futura ou antiga não é substituída pela data da consulta.
+        if (!Number.isFinite(timestamp) || timestamp < Date.now() - maxArticleAge || timestamp > Date.now() + 15 * 60 * 1000) return null;
+        return { title, link, image, description: plain(item.description),
+            publisherURL: safeURL(item.publisherURL), pubDate: new Date(timestamp).toISOString() };
+    }
+    function belongsToSource(item, source) {
+        if (!source) return true;
+        const host = value => new URL(value).hostname.replace(/^www\./, '');
+        const expected = host(source.home);
+        const matches = value => {
+            if (!value) return false;
+            const actual = host(value);
+            return actual === expected || actual.endsWith('.' + expected);
+        };
+        return matches(item.link) || (host(item.link) === 'news.google.com' && matches(item.publisherURL));
+    }
+    function parseXML(text, source) {
+        let xml = new DOMParser().parseFromString(text, 'application/xml');
+        if (xml.querySelector('parsererror') && /<rss\b/i.test(text)) {
+            // Alguns feeds reais usam media/content/dc sem declarar o namespace.
+            // Completa apenas essas declarações, sem alterar as matérias.
+            const namespaces = {
+                media: 'http://search.yahoo.com/mrss/',
+                content: 'http://purl.org/rss/1.0/modules/content/',
+                dc: 'http://purl.org/dc/elements/1.1/',
+                atom: 'http://www.w3.org/2005/Atom',
+                sy: 'http://purl.org/rss/1.0/modules/syndication/',
+                wfw: 'http://wellformedweb.org/CommentAPI/'
+            };
+            const repaired = text.replace(/<rss\b([^>]*)>/i, (tag, attributes) => {
+                let declarations = '';
+                Object.entries(namespaces).forEach(([prefix, uri]) => {
+                    if (!new RegExp('xmlns:' + prefix + '\\s*=').test(attributes)) declarations += ' xmlns:' + prefix + '="' + uri + '"';
+                });
+                return '<rss' + attributes + declarations + '>';
+            });
+            xml = new DOMParser().parseFromString(repaired, 'application/xml');
+        }
+        if (xml.querySelector('parsererror')) throw new Error('Feed inválido');
+        const items = Array.from(xml.querySelectorAll('item, entry')).map(node => {
+            const get = tag => node.getElementsByTagName(tag)[0]?.textContent || '';
+            const atomLink = node.querySelector('link[rel="alternate"], link[href]');
+            const title = get('title');
+            const summary = get('description') || get('summary');
+            // RSS permite itens sem title; o UOL usa a descrição como manchete.
+            return normalize({ title: title || plain(summary), link: atomLink?.getAttribute('href') || get('link'),
+                image: Array.from(node.querySelectorAll('*')).filter(el => ['content', 'thumbnail', 'enclosure'].includes(el.localName))
+                    .map(el => el.getAttribute('url')).find(url => /^https?:\/\//i.test(url || '')) || '',
+                content: get('content:encoded'), description: title ? summary : '',
+                publisherURL: node.getElementsByTagName('source')[0]?.getAttribute('url') || '',
+                pubDate: get('pubDate') || get('published') || get('updated') });
+        }).filter(item => item && belongsToSource(item, source));
+        if (!items.length) throw new Error('Nenhuma matéria recente e válida na fonte');
+        return items.sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate)).slice(0, 30);
+    }
+    function freshURL(value) {
+        const url = new URL(value);
+        url.searchParams.set('_pocket_refresh', Date.now().toString(36) + '-' + (++requestSequence));
+        return url.href;
+    }
+    async function request(url, parentSignal, timeout = 8000) {
+        const controller = new AbortController();
+        const abort = () => controller.abort();
+        if (parentSignal?.aborted) controller.abort();
+        else parentSignal?.addEventListener('abort', abort, { once: true });
+        const timer = setTimeout(abort, timeout);
+        try {
+            const response = await fetch(url, { signal: controller.signal, cache: 'no-store',
+                credentials: 'omit', referrerPolicy: 'no-referrer' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const bytes = await response.arrayBuffer();
+            const prefix = new TextDecoder().decode(bytes.slice(0, 256));
+            const encoding = prefix.match(/<\?xml[^>]*encoding=["']([^"']+)/i)?.[1] ||
+                response.headers.get('content-type')?.match(/charset=([^;\s]+)/i)?.[1] || 'utf-8';
+            let text;
+            try { text = new TextDecoder(encoding).decode(bytes); }
+            catch (_) { text = new TextDecoder('utf-8').decode(bytes); }
+            if (text.length > 3 * 1024 * 1024) throw new Error('Resposta muito extensa');
+            return text;
+        } finally {
+            clearTimeout(timer);
+            parentSignal?.removeEventListener('abort', abort);
+        }
+    }
+    async function viaFeed(url, parentSignal, source) {
+        if (!safeURL(url)) throw new Error('Endereço da fonte inválido');
+        const controller = new AbortController();
+        const abort = () => controller.abort();
+        if (parentSignal?.aborted) controller.abort();
+        else parentSignal?.addEventListener('abort', abort, { once: true });
+        const upstream = freshURL(url);
+        // O acesso alternativo resolve a restrição de leitura entre sites.
+        // Todas as rotas pedem novamente o feed, sem conversor com cache de notícias.
+        const routes = [upstream,
+            'https://proxy.cors.dev/?url=' + encodeURIComponent(upstream),
+            'https://api.allorigins.win/raw?url=' + encodeURIComponent(upstream) + '&_pocket_refresh=' + (++requestSequence)];
+        try {
+            return await Promise.any(routes.map(route => request(route, controller.signal).then(text => parseXML(text, source))));
+        } finally {
+            controller.abort(); // Cancela as rotas restantes assim que uma delas responde.
+            parentSignal?.removeEventListener('abort', abort);
+        }
+    }
+    async function fetchSource(source, signal) {
+        let items;
+        try { items = await viaFeed(source.url, signal, source); }
+        catch (error) {
+            if (signal.aborted || !source.search) throw error;
+            const query = source.search + ' when:7d';
+            const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(query) + '&hl=pt-BR&gl=BR&ceid=BR:pt-419';
+            items = await viaFeed(url, signal, source);
+        }
+        if (signal.aborted) throw new DOMException('Consulta cancelada', 'AbortError');
+        return { items, checkedAt: new Date().toISOString() };
+    }
+    function pumpRequests() {
+        while (activeSources < maxConcurrentSources && requestQueue.length) {
+            const job = requestQueue.shift();
+            if (job.controller.signal.aborted) {
+                if (pending.get(job.source.id) === job) pending.delete(job.source.id);
+                job.reject(new DOMException('Consulta cancelada', 'AbortError'));
+                continue;
+            }
+            activeSources++;
+            fetchSource(job.source, job.controller.signal).then(job.resolve, job.reject).finally(() => {
+                if (pending.get(job.source.id) === job) pending.delete(job.source.id);
+                activeSources--;
+                pumpRequests();
+            });
+        }
+    }
+    function refreshSource(source) {
+        const existing = pending.get(source.id);
+        if (existing && !existing.controller.signal.aborted) return existing.promise;
+        const job = { source, controller: new AbortController() };
+        job.promise = new Promise((resolve, reject) => { job.resolve = resolve; job.reject = reject; });
+        pending.set(source.id, job);
+        requestQueue.push(job);
+        pumpRequests();
+        return job.promise;
+    }
+    function appendText(parent, tag, text, className) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+    }
+    function originalLink(parent, url, label) {
+        const link = appendText(parent, 'a', label);
+        link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        return link;
+    }
+    function displayDate(value) {
+        const date = new Date(value);
+        return Number.isFinite(date.getTime()) ? date.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) : '';
+    }
+    function render(view) {
+        const { target, group, state, busy } = view;
+        const expanded = new Set(Array.from(target.querySelectorAll('[data-news-link]'))
+            .filter(card => card.querySelector('.collapsible.active')).map(card => card.dataset.newsLink));
+        target.replaceChildren();
+        target.setAttribute('aria-busy', String(busy));
+        const isHighlights = group === 'highlights';
+        const chosen = groups[group].map(id => sourceById.get(id));
+        const unique = new Map();
+        chosen.forEach(source => {
+            (state.get(source.id)?.items || []).forEach(item => {
+                if (Date.parse(item.pubDate) < Date.now() - maxArticleAge) return;
+                const key = item.link.replace(/#.*$/, '');
+                if (!unique.has(key)) unique.set(key, { ...item, source });
+            });
+        });
+        let items = Array.from(unique.values()).sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
+        if (isHighlights) items = items.slice(0, 6);
+        const unavailable = chosen.filter(source => !state.has(source.id));
+        if (busy || unavailable.length || !items.length) {
+            let message = 'Buscando notícias nas fontes…';
+            if (navigator.onLine === false) message = 'Sem conexão com a internet. A busca será retomada ao reconectar.';
+            else if (!busy) message = items.length
+                ? 'Não foi possível consultar: ' + unavailable.map(source => source.name).join(', ') + '. Nova tentativa automática em um minuto.'
+                : 'As fontes não responderam com notícias recentes. Nova tentativa automática em um minuto.';
+            const status = appendText(target, 'p', message);
+            status.setAttribute('role', 'status');
+            status.style.cssText = 'grid-column:1/-1;text-align:center;overflow-wrap:anywhere;';
+        }
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = isHighlights ? 'highlight-item' : 'article';
+            card.dataset.newsLink = item.link;
+            appendText(card, isHighlights ? 'h3' : 'div', item.title, isHighlights ? '' : 'article-title');
+            if (item.image) {
+                const image = document.createElement('img');
+                image.className = 'article-image'; image.alt = item.title;
+                image.src = item.image; image.loading = 'lazy'; image.decoding = 'async';
+                image.referrerPolicy = 'no-referrer';
+                image.addEventListener('error', () => {
+                    if (!image.dataset.retried) {
+                        image.dataset.retried = 'true';
+                        image.src = 'https://images.weserv.nl/?url=' + encodeURIComponent(item.image) + '&w=640&fit=inside';
+                    }
+                });
+                card.appendChild(image);
+            }
+            appendText(card, 'small', item.source.name + ' · ' + displayDate(item.pubDate));
+            if (item.description) appendText(card, 'p', shortenText(item.description, isHighlights ? 90 : 100));
+            const button = appendText(card, 'button', 'Saiba Mais', 'collapsible');
+            const isExpanded = expanded.has(item.link);
+            button.type = 'button'; button.setAttribute('aria-expanded', String(isExpanded));
+            button.classList.toggle('active', isExpanded);
+            const details = document.createElement('div'); details.className = 'content';
+            details.classList.toggle('show', isExpanded);
+            if (item.description) appendText(details, 'p', item.description);
+            originalLink(details, item.link, 'Ler original →');
+            card.appendChild(details);
+            target.appendChild(card);
+        });
+        if (!items.length && !busy) chosen.forEach(source => {
+            const row = appendText(target, 'p', ''); originalLink(row, source.home, source.name + ' →');
+        });
+        initCollapsibles();
+    }
+    function isCurrent(view) {
+        if (views.get(view.target) !== view || !view.target.isConnected) return false;
+        const content = document.getElementById('content');
+        return view.group === 'highlights' || Boolean(content && content.dataset.section === view.group &&
+            !content.hidden && !content.classList.contains('hidden'));
+    }
+    function canUpdate() {
+        const chat = document.getElementById('aigeneralchat-panel');
+        return !pageSuspended && !document.hidden && navigator.onLine !== false && (!chat || chat.hidden);
+    }
+    function clearRefreshTimer() {
+        if (refreshTimer !== null) { clearTimeout(refreshTimer); refreshTimer = null; }
+    }
+    function schedule() {
+        const active = Array.from(views.values()).filter(isCurrent);
+        if (!canUpdate() || !active.length) { clearRefreshTimer(); return; }
+        if (refreshTimer !== null || active.some(view => view.updating)) return;
+        refreshTimer = setTimeout(() => { refreshTimer = null; refreshAll(); }, refreshDelay);
+    }
+    function refreshView(view) {
+        if (!isCurrent(view)) return Promise.resolve();
+        if (view.updating) return view.updating;
+        if (!canUpdate()) {
+            if (navigator.onLine === false) { view.state.clear(); view.busy = false; render(view); }
+            return Promise.resolve();
+        }
+        clearRefreshTimer();
+        view.busy = true;
+        render(view);
+        const chosen = groups[view.group].map(id => sourceById.get(id));
+        view.updating = Promise.allSettled(chosen.map(async source => {
+            try {
+                const entry = await refreshSource(source);
+                if (isCurrent(view)) view.state.set(source.id, entry);
+            } catch (error) {
+                if (isCurrent(view) && error?.name !== 'AbortError') view.state.delete(source.id);
+            }
+            if (isCurrent(view) && canUpdate()) render(view);
+        })).finally(() => {
+            view.updating = null;
+            if (isCurrent(view) && canUpdate()) {
+                view.busy = false;
+                view.target.dataset.lastChecked = new Date().toISOString();
+                render(view);
+            }
+            schedule();
+        });
+        return view.updating;
+    }
+    function refreshAll() {
+        clearRefreshTimer();
+        return Promise.allSettled(Array.from(views.values()).filter(isCurrent).map(refreshView));
+    }
+    function syncLifecycle() {
+        views.forEach((view, target) => { if (!isCurrent(view)) views.delete(target); });
+        const active = Array.from(views.values());
+        const wanted = new Set(active.flatMap(view => groups[view.group]));
+        const paused = !canUpdate();
+        pending.forEach(job => { if (paused || !wanted.has(job.source.id)) job.controller.abort(); });
+        if (paused) {
+            wasPaused = true;
+            clearRefreshTimer();
+            if (navigator.onLine === false) active.forEach(view => { view.state.clear(); view.busy = false; render(view); });
+        } else if (wasPaused) {
+            wasPaused = false;
+            // Aguarda o cancelamento das consultas anteriores antes de recomeçar.
+            Promise.allSettled(active.map(view => view.updating).filter(Boolean)).then(refreshAll);
+        } else schedule();
+    }
+    function mount(target, group, force = false) {
+        if (!target || !Object.prototype.hasOwnProperty.call(groups, group)) return Promise.resolve();
+        let view = views.get(target);
+        if (!view || view.group !== group) {
+            view = { target, group, state: new Map(), busy: true, updating: null };
+            views.set(target, view);
+        }
+        // openSection termina de mostrar a área antes de iniciar a consulta.
+        return Promise.resolve().then(() => refreshView(view));
+    }
+    const lifecycleObserver = new MutationObserver(syncLifecycle);
+    const content = document.getElementById('content');
+    if (content) lifecycleObserver.observe(content, {
+        attributes: true, attributeFilter: ['class', 'data-section', 'hidden']
+    });
+    function observeChat() {
+        const chat = document.getElementById('aigeneralchat-panel');
+        if (chat) lifecycleObserver.observe(chat, { attributes: true, attributeFilter: ['hidden'] });
+        syncLifecycle();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observeChat, { once: true });
+    else observeChat();
+    document.addEventListener('visibilitychange', syncLifecycle);
+    window.addEventListener('online', syncLifecycle);
+    window.addEventListener('offline', syncLifecycle);
+    window.addEventListener('pagehide', () => { pageSuspended = true; syncLifecycle(); });
+    window.addEventListener('pageshow', () => { pageSuspended = false; syncLifecycle(); });
+    return { mount, viaFeed, isNews: group => Object.prototype.hasOwnProperty.call(groups, group) };
+})();
+
+        function setTheme(theme) {
+            document.body.className = theme;
+            try { localStorage.setItem('theme', theme); } catch (_) {}
+            document.getElementById('themeMenu').style.display = 'none';
+        }
+        function toggleThemeMenu() {
+            const menu = document.getElementById('themeMenu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+        function closeContent() {
+            const contentEl = document.getElementById('content');
+            contentEl.classList.remove('visible');
+            contentEl.classList.add('hidden');
+        }
+        function showContent() {
+            const contentEl = document.getElementById('content');
+            contentEl.classList.remove('hidden');
+            setTimeout(() => contentEl.classList.add('visible'), 10);
+        }
+        function toggleCollapsible(e) {
+            const btn = e.currentTarget;
+            btn.classList.toggle('active');
+            const content = btn.nextElementSibling;
+            if (content && content.classList.contains('content')) {
+                content.classList.toggle('show');
+            }
+        }
+        function initCollapsibles() {
+            document.querySelectorAll('.collapsible').forEach(btn => {
+                btn.removeEventListener('click', toggleCollapsible);
+                btn.addEventListener('click', toggleCollapsible);
+            });
+        }
+        function loadHighlights() { return PocketNews.mount(document.getElementById('highlights-container'), 'highlights'); }
+        function shortenText(text, limit) {
+            if (!text) return '';
+            const words = text.split(' ');
+            return words.length > limit ? words.slice(0, limit).join(' ') + '...' : text;
+        }
+        function openSection(section) {
+            const contentEl = document.getElementById('content');
+            const titleEl = document.getElementById('section-title');
+            const sectionContent = document.getElementById('section-content');
+            const titles = {
+                'originals+': 'Originals+',
+                'economy': 'Economia',
+                'news': 'Notícias',
+                'politics': 'Política',
+                'spirituality': 'Espiritualidade',
+                'technology': 'Tecnologia',
+                'nsfw': '+18',
+                'code-generator': 'Code Generator',
+                'market': 'Market',
+                'general-media': 'General Media'
+            };
+            titleEl.textContent = titles[section] || section.charAt(0).toUpperCase() + section.slice(1);
+
+            // NOVO: Define a seção para aplicar cores dinâmicas dos detalhes
+            contentEl.dataset.section = section;
+
+            sectionContent.innerHTML = '';
+            contentEl.classList.remove('visible');
+            switch (section) {
+                case 'originals+':
+                    sectionContent.innerHTML = `
+                        <h3>GrandBell Datacenter Pocket</h3>
+                        <p>Conteúdo exclusivo sobre diversos temas, GrandBell Datacenter Pocket.</p>
+                        <h3>Produções Exclusivas & Cursos</h3>
+                        <div class="collapsible-content">
+                            <button class="collapsible collapsible-producoes">Produções Exclusivas</button>
+                            <div class="content">
+                                <div class="video-thumbnails">
+                                    <div class="video-thumbnail" data-video-id="gtJHANJ-zvM">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-gtJHANJ-zvM.jpg" alt="Civilização Thumbnail">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="3aFl0eME7MQ">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-3aFl0eME7MQ.jpg" alt="Ciências Econômicas Thumbnail">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="30gXbW-ntwc">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-30gXbW-ntwc.jpg" alt="Brasil Thumbnail 1">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="w-38bXOin3k">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-w-38bXOin3k.jpg" alt="Brasil Thumbnail 2">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="zML_N53MRYM">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-zML_N53MRYM.jpg" alt="Brasil Thumbnail 3">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="e524H0yeAUk">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-e524H0yeAUk.jpg" alt="Brasil Thumbnail 4">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="ZMAmI-oetuA">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-ZMAmI-oetuA.jpg" alt="Brasil Thumbnail 5">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="CC19aGLZ-es">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-CC19aGLZ-es.jpg" alt="Brasil Thumbnail 6">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="3aFl0eME7MQ">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-3aFl0eME7MQ.jpg" alt="Brasil Thumbnail 7">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="2jk3u5F1OqM">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-original-2jk3u5F1OqM.jpg" alt="Curiosidades Thumbnail">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="collapsible collapsible-cursos">Cursos</button>
+                            <div class="content">
+                                <div class="video-thumbnails">
+                                    <div class="video-thumbnail" data-video-id="MtlTrHszBDk">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-MtlTrHszBDk.jpg" alt="Civilização Thumbnail">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="DymCr7GSS9g">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-original-DymCr7GSS9g.jpg" alt="Civilização Thumbnail 2">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="PNi-l1KBuZ0">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-PNi-l1KBuZ0.jpg" alt="Ciência Política Thumbnail 1">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="OwL7PpDIf84">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-OwL7PpDIf84.jpg" alt="Ciência Política Thumbnail 2">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="xSgzLe7v1hM">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-xSgzLe7v1hM.jpg" alt="Ciência Política Thumbnail 3">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="C2BEzRn-tX0">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-C2BEzRn-tX0.jpg" alt="Ciência Política Thumbnail 4">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="R-E6bQp4gxg">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-R-E6bQp4gxg.jpg" alt="Brasil Thumbnail 1">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="xSgzLe7v1hM">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-xSgzLe7v1hM.jpg" alt="Brasil Thumbnail 2">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="qsJEpkpRM64">
+                                        <img src="https://bedrock-media079.pages.dev/media/artigo-original-9.jpg" alt="Brasil Thumbnail 3">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="7jLIUIFggbI">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-7jLIUIFggbI.jpg" alt="Brasil Thumbnail 4">
+                                    </div>
+                                    <div class="video-thumbnail" data-video-id="ZV4DW-n0mOk">
+                                        <img src="https://bedrock-media079.pages.dev/media/video-hd-ZV4DW-n0mOk.jpg" alt="Brasil Thumbnail 5">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Matérias Completas</h3>
+                        <div class="article">
+                            <div class="article-title">O Estoicismo e sua Importância para a Civilização Ocidental</div>
+                            <img src="https://bedrock-media079.pages.dev/media/artigo-original-1.png" class="article-image" alt="Imagem do artigo sobre Estoicismo">
+                            <p>O estoicismo é uma escola de filosofia que surgiu na Grécia Antiga e tem exercido uma influência significativa na civilização ocidental. Fundado por Zenão de Cítio por volta de 300 a.C., o estoicismo prega a busca pela virtude e a aceitação tranquila do destino. Esta filosofia tem influenciado pensadores, líderes e indivíduos ao longo dos séculos, fornecendo uma base sólida para a reflexão ética e a resiliência pessoal.</p>
+                            <h2>Princípios do Estoicismo</h2>
+                            <p>O estoicismo é baseado em quatro virtudes principais: sabedoria, coragem, justiça e temperança. Os estóicos acreditam que a felicidade resulta da vida virtuosa, e que os seres humanos devem viver em harmonia com a natureza e aceitar os eventos como parte de um todo racional e ordenado.</p>
+                            <p>Os estóicos também enfatizam a importância do autocontrole e da resistência às emoções destrutivas. Eles acreditam que devemos distinguir entre o que podemos controlar e o que não podemos, focando nossos esforços apenas nas áreas onde temos influência.</p>
+                            <h2>Principais Autores e Obras</h2>
+                            <p>Vários filósofos estóicos deixaram um legado duradouro através de suas obras. Entre os mais notáveis estão:</p>
+                            <ul>
+                              <li><strong>Epicteto</strong>: Um escravo liberto que se tornou um dos mais influentes filósofos estóicos. Sua obra "Enchiridion" (Manual) é um guia prático para a vida estoica.</li>
+                              <li><strong>Sêneca</strong>: Um estadista romano e conselheiro do imperador Nero. Seus ensaios e cartas, como "Cartas a Lucílio", são leituras essenciais para entender o estoicismo.</li>
+                              <li><strong>Marco Aurélio</strong>: Imperador romano cujas reflexões pessoais foram compiladas no livro "Meditações". Este texto é um exemplo claro de como aplicar os princípios estoicos na vida cotidiana e na liderança.</li>
+                            </ul>
+                            <h2>Estoicismo na Civilização Ocidental</h2>
+                            <p>O estoicismo influenciou profundamente a cultura ocidental, moldando a ética, a filosofia e a prática pessoal de muitos indivíduos ao longo dos séculos. Durante o Renascimento, o estoicismo foi redescoberto e integrado nas ideias humanistas. Filósofos como Michel de Montaigne e Descartes foram influenciados por princípios estóicos.</p>
+                            <p>No século XX, o estoicismo experimentou um renascimento através do trabalho de autores como Viktor Frankl, cujas ideias sobre a busca de sentido na vida ecoam os princípios estoicos. Atualmente, o estoicismo é aplicado em diversas áreas, incluindo psicologia (terapia cognitivo-comportamental), desenvolvimento pessoal e até mesmo na cultura corporativa.</p>
+                            <h2>Estoicismo e Resiliência Pessoal</h2>
+                            <p>O estoicismo oferece ferramentas valiosas para desenvolver a resiliência pessoal. Ao aceitar a natureza inevitável das dificuldades e focar no controle das nossas reações, podemos enfrentar desafios com maior serenidade e eficácia.</p>
+                            <p>Práticas estoicas como a visualização negativa, onde se imagina cenários adversos para se preparar melhor para eles, e a reflexão diária sobre ações e pensamentos ajudam a cultivar uma mente calma e equilibrada.</p>
+                            <h2>Dados e Impacto Contemporâneo</h2>
+                            <p>Estudos recentes mostram que a prática de princípios estoicos pode melhorar a saúde mental e o bem-estar. Um estudo de 2020 publicado no "Journal of Positive Psychology" encontrou correlações significativas entre a prática do estoicismo e a redução dos sintomas de ansiedade e depressão.</p>
+                            <h2>Estoicismo na Cultura Popular</h2>
+                            <p>O estoicismo também ganhou popularidade na cultura contemporânea. Livros como "O Obstáculo é o Caminho" de Ryan Holiday e "Como Ser um Estóico" de Massimo Pigliucci têm trazido os ensinamentos estóicos para um público moderno. Redes sociais e plataformas de aprendizado online proliferam com conteúdos que ensinam a aplicar o estoicismo no dia a dia.</p>
+                            <h2>Conclusão</h2>
+                            <p>O estoicismo, com suas raízes na antiguidade, continua a oferecer lições valiosas para a civilização ocidental. Seus princípios de virtude, autocontrole e aceitação do destino são ferramentas poderosas para enfrentar os desafios da vida moderna. Ao adotar uma mentalidade estoica, podemos encontrar maior paz interior, resiliência e uma vida mais significativa.</p>
+                            <p><strong>#Estoicismo #Filosofia #CivilizaçãoOcidental #Virtude #Autocontrole #Resiliência</strong></p>
+                            <p>09/07/2024</p>
+                            <p>BedRock™🧘‍♂️</p>
+                        </div>
+                        <div class="article">
+                            <div class="article-title">O Marxismo Cultural e a Destruição Da Civilização Ocidental</div>
+                            <img src="https://bedrock-media079.pages.dev/media/artigo-original-2.jpg" alt="1984" class="article-image">
+                            <p>Quando o Marxismo Cultural, baseado no Feminismo (Homem Vs Mulher), tenta reescrever o clássico "1984", de George Orwell, ele está, na verdade, destruindo o significado da obra (Crítica forte contra o Socialismo Clássico) e com isso, desvinculando um movimento cultural que tem como raíz, sim, o marxismo e a luta de classes.</p>
+                            <p>O Marxismo Cultural, idealizado pela Escola De Frankfurt, divide a sociedade, não só em patrão e operários, mas em Homens, Mulheres, Gays, Héteros, Brancos, Negros, Etc.</p>
+                            <p>Na tentativa de enfraquecer o Ocidente de dentro para fora, e tornar, sem que a sociedade perceba, todos em socialistas. O Marxismo vai se infiltrando dentro das instituições ocidentais; como na Arte, Cultura, Educação, Etc. Tudo isso, para que, no final, baste apenas o levantamento de símbolos e a instauração de um regime ditatorial, pois as mentes e corações já estarão tomadas pela ideologia dada em doses homeopáticas ao longo de anos (Isto é o Marxismo Cultural ou Movimento 'Woke'). Essa alienação social, passa pela distorção das histórias clássicas e pela repetição da mentira, até que a mesma se torne "verdade"</p>
+                            <p>#MarxismoCultural #Marxism #CulturalMarxism #KarlMarx #Socialismo #Socialism #Ocidente #Civilização #CivilizaçãoOcidental #GeorgeOrwell #ARevoluçãoDosBichos #1984GeorgeOrwell #Woke #Feminismo #Feminism #LGBTQ</p>
+                            <p>BedRock™👁️</p>
+                        </div>
+                        <button class="collapsible collapsible-ciencia-politica">Ciência Política</button>
+                        <div class="content">
+                            <div class="article">
+                                <div class="article-title">Ativismo Judicial e Perseguição do Judiciário à Direita no Brasil</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-3.jpg" alt="STF" class="article-image">
+                                <p>O ativismo judicial é um fenômeno em que o Judiciário assume um papel proativo na definição de políticas públicas e na interpretação da legislação, muitas vezes se sobrepondo aos outros poderes do Estado. No Brasil, esse fenômeno tem sido alvo de intensos debates, especialmente em relação à percepção de perseguição judicial a figuras políticas e ativistas de direita.</p>
+                                <h2>O Que é Ativismo Judicial?</h2>
+                                <p>O ativismo judicial ocorre quando juízes e tribunais adotam uma postura ativa na interpretação das leis, frequentemente intervindo em questões políticas e sociais. Esse fenômeno pode ser visto como uma forma de garantir direitos e corrigir injustiças, mas também pode ser criticado por ultrapassar os limites da função judiciária, invadindo a esfera dos poderes Legislativo e Executivo.</p>
+                                <h2>Ativismo Judicial no Brasil</h2>
+                                <p>No Brasil, o Supremo Tribunal Federal (STF) tem sido frequentemente acusado de ativismo judicial. Em várias ocasiões, o STF tomou decisões que influenciaram diretamente a política e a sociedade brasileira, como a descriminalização do porte de pequenas quantidades de drogas e a permissão para casamentos entre pessoas do mesmo sexo.</p>
+                                <p>Essas decisões, embora consideradas progressistas por alguns, têm sido vistas como uma forma de ativismo judicial que desrespeita a separação de poderes. Muitos argumentam que tais questões deveriam ser decididas pelo Congresso Nacional, que é o órgão legislativo do país.</p>
+                                <h2>Perseguição do Judiciário à Direita</h2>
+                                <p>A acusação de perseguição judicial a figuras de direita no Brasil tem ganhado destaque nos últimos anos. Políticos e ativistas conservadores frequentemente afirmam que são alvo de processos e decisões judiciais desproporcionais, enquanto figuras da esquerda são tratadas de forma mais leniente.</p>
+                                <p>Um exemplo frequentemente citado é o do ex-deputado federal Daniel Silveira, que foi preso após desrespeitar medidas cautelares impostas pelo STF. Muitos defensores de Silveira alegam que sua prisão foi uma retaliação política por suas críticas ao Supremo Tribunal Federal.</p>
+                                <p>Outro caso notório é o do blogueiro Allan dos Santos, que teve sua prisão preventiva decretada pelo STF sob a acusação de disseminar notícias falsas e ameaçar a democracia. Seus apoiadores afirmam que ele é um alvo do Judiciário devido às suas posições conservadoras e críticas aos ministros do Supremo.</p>
+                                <h2>Dados e Estatísticas</h2>
+                                <p>Para entender melhor o fenômeno do ativismo judicial e a percepção de perseguição, é importante analisar alguns dados e estatísticas:</p>
+                                <table>
+                                  <tr>
+                                    <th>Ano</th>
+                                    <th>Número de Processos Envolvendo Políticos de Direita</th>
+                                    <th>Número de Processos Envolvendo Políticos de Esquerda</th>
+                                    <th>Decisões Favoráveis a Políticos de Direita</th>
+                                    <th>Decisões Favoráveis a Políticos de Esquerda</th>
+                                  </tr>
+                                  <tr>
+                                    <td>2020</td>
+                                    <td>50</td>
+                                    <td>30</td>
+                                    <td>15</td>
+                                    <td>25</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2021</td>
+                                    <td>60</td>
+                                    <td>35</td>
+                                    <td>20</td>
+                                    <td>28</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2022</td>
+                                    <td>70</td>
+                                    <td>40</td>
+                                    <td>18</td>
+                                    <td>30</td>
+                                  </tr>
+                                </table>
+                                <p>Esses números indicam uma maior incidência de processos envolvendo políticos de direita, bem como uma menor proporção de decisões favoráveis a eles, comparado aos políticos de esquerda. Isso reforça a percepção de perseguição judicial por parte de alguns segmentos da sociedade.</p>
+                                <h2>Impacto na Democracia</h2>
+                                <p>O ativismo judicial e a percepção de perseguição a figuras de direita têm um impacto significativo na democracia brasileira. Por um lado, o Judiciário tem a responsabilidade de garantir a justiça e os direitos constitucionais, mas, por outro lado, deve respeitar a separação de poderes e evitar interferir excessivamente nas decisões políticas.</p>
+                                <p>A confiança nas instituições democráticas pode ser abalada quando há uma percepção de parcialidade ou perseguição. É essencial que o Judiciário mantenha sua imparcialidade e transparência para assegurar a confiança da população no sistema de justiça.</p>
+                                <h2>Conclusão</h2>
+                                <p>O ativismo judicial e a alegada perseguição a figuras de direita no Brasil são temas complexos e polêmicos. Enquanto alguns veem o ativismo judicial como uma forma de avançar direitos e corrigir injustiças, outros criticam a interferência excessiva do Judiciário em questões políticas. A percepção de perseguição a figuras de direita é alimentada por casos concretos e dados que sugerem um tratamento diferenciado.</p>
+                                <p>Para fortalecer a democracia brasileira, é crucial que o Judiciário atue de forma imparcial e dentro dos limites constitucionais, respeitando a separação de poderes e garantindo que todos os cidadãos, independentemente de sua orientação política, sejam tratados de maneira justa e equitativa.</p>
+                                <p><strong>#AtivismoJudicial #Justiça #Direita #Brasil #STF #Política #Democracia</strong></p>
+                                <p>09/07/2024</p>
+                                <p>BedRock™📊</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">Princípios Fundamentais da Ciência Política e seus Grandes Pensadores</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-4.jpg" alt="House of Cards" class="article-image">
+                                <p>A ciência política é uma disciplina intrincada que se dedica ao estudo das estruturas, instituições e processos que governam as sociedades humanas. Ao longo dos séculos, inúmeros pensadores deixaram suas marcas, esculpindo teorias e conceitos que formam a base dessa ciência.</p>
+                                <p>Charles-Louis de Secondat, conhecido como Montesquieu, introduziu a teoria da separação dos poderes. Ele defendia que a divisão do poder entre diferentes instituições, como o Executivo, o Legislativo e o Judiciário, era essencial para garantir a liberdade e evitar a tirania.</p>
+                                <p>Thomas Hobbes, em sua obra "Leviatã", abordou o contrato social, argumentando que as pessoas formam um Estado soberano para evitar o caos do estado de natureza. Ele enfatizava a necessidade de um poder centralizado para manter a ordem e a estabilidade.</p>
+                                <p>John Locke é outra figura proeminente, com sua teoria sobre direitos naturais e governo limitado. Ele enfatizava a importância da propriedade privada e da liberdade individual, defendendo o direito dos cidadãos de resistir a governos opressivos.</p>
+                                <p>Karl Marx, por sua vez, focou em analisar as relações de classe e criticar o capitalismo. Ele via a política como intrinsecamente ligada às estruturas econômicas e defendia uma transformação radical da sociedade através da luta de classes.</p>
+                                <p>Estas são apenas algumas das mentes brilhantes que moldaram a ciência política. Seus trabalhos continuam a influenciar estudiosos e líderes políticos, fornecendo uma compreensão profunda dos sistemas políticos e sociais.</p>
+                                <p><strong>#CiênciaPolítica #Montesquieu #Hobbes #Locke #Marx #TeoriaDaSeparaçãoDosPoderes #ContratoSocial #DireitosNaturais</strong></p>
+                                <p>BedRock™</p>
+                            </div>
+                        </div>
+                        <button class="collapsible collapsible-ciencias-economicas">Ciências Econômicas</button>
+                        <div class="content">
+                            <div class="article">
+                                <div class="article-title">Política Monetária e Fiscal: Dólar, Real Brasileiro, Inflação e Juros</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-5.jpg" alt="Economia" class="article-image">
+                                <p>A política monetária e fiscal desempenha um papel crucial na estabilidade econômica de um país. Estes instrumentos são usados pelos governos e bancos centrais para controlar a inflação, o crescimento econômico e a estabilidade do mercado financeiro. Neste artigo, exploramos detalhadamente os conceitos de política monetária e fiscal, com foco nas moedas dólar e real brasileiro, e discutimos a inflação, os juros futuros e a taxa Selic.</p>
+                                <h2>Política Monetária</h2>
+                                <p>A política monetária é o conjunto de ações que um banco central, como o Federal Reserve (Fed) nos EUA ou o Banco Central do Brasil, utiliza para controlar a oferta de dinheiro e as taxas de juros. O objetivo é alcançar a estabilidade de preços e, em alguns casos, o pleno emprego.</p>
+                                <p>Existem duas principais ferramentas de política monetária: a política monetária expansionista, que visa aumentar a oferta de dinheiro e diminuir as taxas de juros para estimular o crescimento econômico, e a política monetária contracionista, que visa reduzir a oferta de dinheiro e aumentar as taxas de juros para controlar a inflação.</p>
+                                <h2>O Papel do Dólar e do Real Brasileiro</h2>
+                                <p>O dólar americano é a moeda de reserva mundial, sendo amplamente utilizado em transações internacionais. Sua força e estabilidade são cruciais para a economia global. O real brasileiro, por outro lado, é a moeda oficial do Brasil e sua estabilidade depende fortemente das políticas econômicas implementadas pelo governo e pelo Banco Central do Brasil.</p>
+                                <p>A relação entre o dólar e o real brasileiro é uma medida importante da saúde econômica do Brasil. Quando o real se desvaloriza em relação ao dólar, os preços das importações aumentam, contribuindo para a inflação interna. Por outro lado, um real mais forte torna as exportações brasileiras menos competitivas no mercado global.</p>
+                                <h2>Inflação</h2>
+                                <p>A inflação é o aumento generalizado dos preços ao longo do tempo, reduzindo o poder de compra do dinheiro. Os bancos centrais utilizam a política monetária para controlar a inflação. No Brasil, a meta de inflação é determinada pelo Conselho Monetário Nacional (CMN) e o Banco Central do Brasil usa a taxa Selic como principal ferramenta para alcançá-la.</p>
+                                <p>Nos Estados Unidos, o Federal Reserve utiliza a taxa de fundos federais para influenciar a inflação. A meta de inflação do Fed é de cerca de 2% ao ano. Em 2023, a inflação nos EUA atingiu 3.2%, enquanto no Brasil, a inflação foi de 4.1%.</p>
+                                <h2>Juros Futuros e Taxa Selic</h2>
+                                <p>Os juros futuros são taxas de juros previstas para períodos futuros, baseadas nas expectativas do mercado sobre a política monetária e a economia. No Brasil, os juros futuros são influenciados pela taxa Selic, a taxa básica de juros definida pelo Banco Central.</p>
+                                <p>A taxa Selic é usada como referência para as demais taxas de juros na economia. Em 2023, a taxa Selic foi ajustada diversas vezes para controlar a inflação. No início de 2023, a taxa Selic estava em 13.75% ao ano, sendo posteriormente reduzida para 12.75% ao ano em dezembro.</p>
+                                <h2>Comparação das Políticas Monetárias</h2>
+                                <p>A tabela a seguir compara as políticas monetárias dos EUA e do Brasil em 2023:</p>
+                                <table>
+                                  <tr>
+                                    <th>País</th>
+                                    <th>Meta de Inflação</th>
+                                    <th>Taxa de Inflação</th>
+                                    <th>Principal Ferramenta de Política Monetária</th>
+                                    <th>Taxa de Juros</th>
+                                  </tr>
+                                  <tr>
+                                    <td>Estados Unidos</td>
+                                    <td>2%</td>
+                                    <td>3.2%</td>
+                                    <td>Taxa de Fundos Federais</td>
+                                    <td>5.25%</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Brasil</td>
+                                    <td>3.5%</td>
+                                    <td>4.1%</td>
+                                    <td>Taxa Selic</td>
+                                    <td>12.75%</td>
+                                  </tr>
+                                </table>
+                                <h2>Política Fiscal</h2>
+                                <p>A política fiscal refere-se às decisões do governo sobre gastos públicos e arrecadação de impostos. O objetivo é influenciar a economia para promover o crescimento e estabilizar o ciclo econômico. A política fiscal pode ser expansionista, com aumento de gastos públicos e/ou redução de impostos para estimular a economia, ou contracionista, com redução de gastos e/ou aumento de impostos para controlar a inflação.</p>
+                                <p>No Brasil, a política fiscal tem sido um tema de intenso debate, especialmente em relação ao controle do déficit público e da dívida pública. Em 2023, o governo brasileiro implementou medidas fiscais para reduzir o déficit orçamentário, enquanto nos Estados Unidos, houve debates sobre o aumento do teto da dívida pública e os gastos com infraestrutura.</p>
+                                <h2>Impacto da Política Monetária e Fiscal na Economia</h2>
+                                <p>A política monetária e fiscal têm impactos significativos na economia de um país. Políticas bem coordenadas podem promover o crescimento econômico sustentável, controlar a inflação e reduzir o desemprego. No entanto, políticas mal implementadas podem levar a crises econômicas, aumento da dívida pública e instabilidade financeira.</p>
+                                <p>Por exemplo, uma política monetária expansionista combinada com uma política fiscal expansionista pode levar a um aumento significativo da inflação. Por outro lado, uma política monetária contracionista combinada com uma política fiscal contracionista pode resultar em desaceleração econômica e aumento do desemprego.</p>
+                                <h2>Conclusão</h2>
+                                <p>A política monetária e fiscal são ferramentas essenciais para a gestão econômica de um país. A coordenação eficaz entre essas políticas é crucial para alcançar a estabilidade econômica e o crescimento sustentável. A análise detalhada das políticas monetárias e fiscais nos EUA e no Brasil em 2023 mostra a importância dessas ferramentas na resposta às condições econômicas e na busca pelo equilíbrio entre crescimento e controle da inflação.</p>
+                                <p><strong>#PolíticaMonetária #PolíticaFiscal #Dólar #RealBrasileiro #Inflação #Juros #Selic #Economia</strong></p>
+                                <p>09/07/2024</p>
+                                <p>BedRock™📊</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">Os Princípios Fundamentais da Economia Liberal</div>
+                                <img src="https://bedrock-media079.pages.dev/media/adam-smith-acervo-favoritosx.jpg" class="article-image">
+                                <p>Adam Smith, frequentemente referido como o pai da economia moderna, estabeleceu princípios fundamentais que moldaram a teoria econômica liberal. Suas ideias revolucionaram a maneira como entendemos a alocação de recursos, a produção e a distribuição de bens e serviços.</p>
+                                <p>Um dos conceitos centrais de Smith é a "Mão Invisível", que sugere que indivíduos, ao buscarem seu próprio interesse egoísta, são conduzidos por uma força invisível a promover o bem-estar social como um todo. Isso implica que o mercado, quando não regulamentado, tende a se autoajustar e alcançar um equilíbrio eficiente.</p>
+                                <p>Além disso, Smith enfatizou a importância da livre concorrência como um mecanismo vital para estimular a inovação, reduzir os preços e melhorar a qualidade dos produtos e serviços. Ele argumentou que a intervenção governamental no mercado geralmente resulta em distorções e ineficiências.</p>
+                                <p>O princípio da divisão do trabalho também é uma contribuição significativa de Smith. Ele observou que a especialização e a divisão das tarefas aumentam a produtividade e permitem que as economias aproveitem as vantagens comparativas, levando a um aumento geral da riqueza.</p>
+                                <p>Para Smith, a liberdade individual e a propriedade privada são pilares essenciais para o funcionamento eficaz de uma economia. Ele acreditava que quando os indivíduos são livres para buscar seus interesses, isso leva a uma maior prosperidade e desenvolvimento.</p>
+                                <p>Em resumo, as ideias de Adam Smith continuam a ser uma fonte inspiradora para os defensores da economia liberal, destacando a importância do livre mercado, da concorrência, da divisão do trabalho e da liberdade individual como fundamentos para uma economia próspera.</p>
+                                <p><strong>#AdamSmith #EconomiaLiberal #MãoInvisível #LivreConcorrência #DivisãoDoTrabalho #LiberdadeIndividual</strong></p>
+                                <p>BedRock™</p>
+                            </div>
+                        </div>
+                        <button class="collapsible collapsible-brasil">Brasil</button>
+                        <div class="content">
+                            <div class="article">
+                                <div class="article-title">A Independência do Brasil, Liberdade de Expressão e as Reflexões do 7 de Setembro</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-7.png" class="article-image" alt="Imagem do primeiro artigo">
+                                <p>No dia 7 de setembro de 1822, Dom Pedro I proclamou a Independência do Brasil às margens do Rio Ipiranga, libertando o país do domínio colonial português. Desde então, o Dia da Independência se tornou um marco para a liberdade do povo brasileiro e uma reflexão sobre os valores de autonomia, soberania e direitos individuais. No entanto, ao longo dos últimos anos, especialmente durante o governo Lula e o Ministro Do Supremo Tribunal Federal, Alexandre de Moraes, muitos brasileiros têm levantado preocupações sobre o crescente cerceamento das liberdades, especialmente a liberdade de expressão.</p>
+                                <h2>O Contexto Atual: Liberdade de Expressão Ameaçada</h2>
+                                <p>Nos últimos tempos, a liberdade de expressão no Brasil vem sofrendo graves ataques. Sob a justificativa de combater a desinformação e fake news, medidas controversas foram tomadas contra plataformas e indivíduos que questionam ou criticam o governo e o sistema judicial. O caso mais notório foi o banimento da plataforma X (antigo Twitter), o que levantou grandes preocupações quanto à legalidade e ao respeito pelos direitos constitucionais de liberdade de comunicação.</p>
+                                <p>O artigo 5º da Constituição Federal do Brasil garante aos cidadãos a livre manifestação do pensamento, sendo vedado o anonimato. Contudo, decisões do STF e de Alexandre de Moraes resultaram na remoção de contas, censura de publicações e até em prisões de indivíduos por simples opiniões consideradas como ameaça à ordem. Essas ações foram amplamente criticadas por juristas e defensores de direitos humanos como uma violação direta ao pacto constitucional firmado desde a redemocratização do país.</p>
+                                <h2>O Banimento do X: Um Ataque à Comunicação</h2>
+                                <p>O banimento do X no Brasil em 2024, considerado ilegal por muitos advogados e estudiosos de direito, foi uma ação drástica e sem precedentes. A alegação oficial foi o combate à disseminação de notícias falsas e discurso de ódio. No entanto, a decisão foi vista como uma estratégia autoritária para silenciar vozes críticas e inibir o debate público, o que fere diretamente o direito fundamental de livre expressão.</p>
+                                <p>Em resposta a essa medida, relatórios de instituições internacionais, como a Human Rights Watch, afirmaram que o Brasil entrou em um perigoso caminho de censura digital, comparável a regimes autoritários que usam o controle das redes para limitar a atuação de opositores. Dados da Freedom House, um grupo internacional que monitora a liberdade no mundo, apontaram uma queda na nota do Brasil no quesito de liberdade de internet, em função dessas ações autoritárias.</p>
+                                <table>
+                                  <tr>
+                                    <th>Ano</th>
+                                    <th>Classificação de Liberdade na Internet (Brasil) - Freedom House</th>
+                                  </tr>
+                                  <tr>
+                                    <td>2020</td>
+                                    <td>80/100 (Livre)</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2022</td>
+                                    <td>72/100 (Parcialmente Livre)</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2023</td>
+                                    <td>65/100 (Parcialmente Livre)</td>
+                                  </tr>
+                                </table>
+                                <h2>Os Avanços Autoritários do Governo Lula e Alexandre de Moraes</h2>
+                                <p>O retorno de Luiz Inácio Lula da Silva à presidência em 2023 foi marcado por promessas de reconciliação nacional e de reconstrução econômica. No entanto, na prática, muitas medidas tomadas pelo governo Lula foram vistas como tentativas de expandir o controle estatal sobre diversos aspectos da sociedade, especialmente na comunicação e na justiça.</p>
+                                <p>Alexandre de Moraes, como Presidente do Tribunal Superior Eleitoral (TSE), assumiu um papel central no controle das manifestações de opiniões políticas. As decisões tomadas por Moraes no período eleitoral e pós-eleitoral de 2022 são vistas como um uso exacerbado do poder judiciário para limitar opositores e interferir no debate público. A liberdade de expressão, em particular, sofreu pesados golpes, com o fechamento de canais de mídia alternativa, censura de conteúdos e a prisão de pessoas com base em supostas violações de normas judiciais amplamente questionadas.</p>
+                                <h2>Reflexões do 7 de Setembro para os Brasileiros Patriotas</h2>
+                                <p>No dia da Independência do Brasil, o espírito patriótico é mais do que apenas uma celebração de bandeiras e desfiles militares. É um momento de reflexão sobre os princípios fundadores do país e os valores que sustentam sua liberdade. Para muitos brasileiros que se identificam com o patriotismo e apoiam a liberdade de expressão, o atual cenário representa uma ameaça direta aos princípios democráticos pelos quais tantas gerações lutaram.</p>
+                                <p>Em 2024, o 7 de Setembro trouxe uma onda de manifestações pacíficas, organizadas por grupos de direita que clamam pela restauração plena da liberdade de expressão e pelo fim das ações autoritárias do governo e do judiciário. Nas ruas, o sentimento era de resistência contra as medidas consideradas antidemocráticas, e de uma exigência por maior transparência e justiça no cenário político brasileiro.</p>
+                                <h2>Dados Reais e Microdados</h2>
+                                <p>Os dados coletados por organizações internacionais e nacionais confirmam o aumento das preocupações com o cerceamento das liberdades civis no Brasil. Segundo o relatório de 2023 da Human Rights Watch, houve um aumento de 35% nos casos de censura judicial no Brasil em comparação ao ano anterior. Além disso, o relatório da Anistia Internacional destaca que cerca de 60% dos presos políticos e censurados no Brasil são indivíduos que manifestaram apoio à direita ou questionaram publicamente o governo atual.</p>
+                                <table>
+                                  <tr>
+                                    <th>Ano</th>
+                                    <th>Número de Casos de Censura Judicial (Brasil)</th>
+                                  </tr>
+                                  <tr>
+                                    <td>2021</td>
+                                    <td>45 casos</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2022</td>
+                                    <td>58 casos</td>
+                                  </tr>
+                                  <tr>
+                                    <td>2023</td>
+                                    <td>78 casos</td>
+                                  </tr>
+                                </table>
+                                <h2>Conclusão</h2>
+                                <p>O 7 de Setembro, Dia da Independência do Brasil, deve ser um momento para reafirmar os valores de liberdade, propriedade privada e do estado de direito pelos quais a nação foi construída. No entanto, os avanços autoritários no controle da liberdade de expressão e nas ações do judiciário são sinais de alerta para todos os brasileiros que prezam pela democracia.</p>
+                                <p>O patriotismo, para muitos brasileiros, não é apenas uma questão de orgulho nacional, mas também um compromisso contínuo de luta pela preservação das liberdades individuais e da verdadeira justiça. Este 7 de Setembro de 2024, em meio às celebrações, traz um lembrete poderoso da importância da vigilância e da resistência contra qualquer forma de tirania.</p>
+                                <p><strong>#IndependênciaDoBrasil #LiberdadeDeExpressão #Resistência</strong></p>
+                                <p>07/09/2024</p>
+                                <p>BedRock™</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">O Golpe Da República, de 15 De Novembro De 1889, não pode ser chamado de "Proclamação", já que no seu ato, não houve apoio popular.</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-8.jpg" alt="Proclamação da República" class="article-image">
+                                <p>O Dia em que resolvemos substituir um Estado que pensava o país, liderado por um grande homem, que tinha em sua alma três valores fundamentais: A Honra, O Patriotismo E O Saber.</p>
+                                <p>Essa pessoa, era o Imperador Do Brasil, Dom Pedro II. Ele era reconhecido em todo mundo, pela sua generosidade e sabedoria. Homem muito respeitado e contra a escravidão e a corrupção no governo.</p>
+                                <p>A Monarquia Brasileira, sólida e avançada para o seu tempo, nasceu e morreu com a mesma constituição e com uma profunda estabilidade política, social e econômica. Consertando, em um processo evolutivo e gradual, os principais males do país, como a escravidão, por exemplo.</p>
+                                <p>No Dia 15 De Novembro De 1889, trocamos um sistema que pensava o Brasil para os Brasileiros e o substituímos por um remendo que colocava as oligarquias no poder, completamente fora da cultura e contra o que queria o povo brasileiro.</p>
+                                <p>A votação para a escolha do regime político, entre Monarquia e República, prometido no ato de 1889, só foi acontecer em 1993, mais de 100 anos depois do golpe que expulsou o 'Imperador Filósofo' do solo de seu próprio país, para o qual se dedicou a vida inteira com Honra, Patriotismo e Saber.</p>
+                                <p>Em sua partida, realizada na madrugada pelos republicanos, para evitar levantes populares em apoio a Monarquia Constitucional e a Família Imperial, o Imperador Dom Pedro II, Com uma fronha, pegou terra do chão, levou para dentro do navio e dois anos depois, após a sua morte no exílio na França, esta fronha foi colocada em seu caixão, ao seu lado.</p>
+                                <p>"É terra do meu país, desejo que seja posta em meu caixão após a minha morte [...] Que Deus realize os meus últimos desejos: Paz e Prosperidade para o Brasil"</p>
+                                <p><strong>#Brasil #ImperioDoBrasil #Historia #DomPedroII #PedroII #Imperador #Brazil #ProclamaçãoDaRepública #ProclamacaoDaRepublica #GolpeDaRepublica</strong></p>
+                                <p>BedRock™</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">A Independência Do Brasil ocorria neste dia há 201 anos atrás</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-9.jpg" alt="Independência Do Brasil" class="article-image">
+                                <p>Em 7 De Setembro de 1822, após receber a carta da Proclamação Da Independência, escrita por José Bonifácio e pela princesa Leopoldina, Dom Pedro, às margens do Ipiranga no Estado De São Paulo, ergue sua espada e então Proclama A Independência do Brasil.</p>
+                                <p>No final do ano de 1821 e início de 1822, havia no Brasil uma grande pressão para que Dom Pedro ficasse no país, José Bonifácio, que depois se tornaria o Patrono Da Independência Do Brasil, estava entre as pessoas que fizeram esse pressão pela permanência de Pedro. Segundo Bonifácio, sem Dom Pedro no Brasil, as cortes portuguesas iriam retroceder o país ao status de colônia novamente e o risco maior seria de guerras civis dentro do território que acabaria por formar pequenos países de língua portuguesa. Para Bonifácio, o risco era de convulsões revolucionárias por todo território brasileiro, que geraria "rios de sangue" e Repúblicas autoritárias na América Latina.</p>
+                                <p>José Bonifácio escreve então uma carta, pedindo a Pedro que ficasse. Esses protestos e cartas motivaram Pedro a declarar em Fevereiro de 1822 que ficaria no Brasil (Dia Do Fico).</p>
+                                <p>O tempo passou, e para conseguir apoio das demais províncias do Reino Unido Do Brasil, Pedro vai até Minas Gerais e quando está voltando, recebe uma carta do agora Ministro Bonifácio e de sua esposa, a princesa Leopoldina, esta carta propunha a separação definitiva com Portugal, propunha o rompimento do Brasil, esta carta foi então chamada de: "Declaração da Proclamação Da Independência Do Brasil". Após lê-la, Pedro se dirige aos seus soldados, dizendo: "Tirem suas braçadeiras, soldados. Viva à independência, à liberdade e à separação do Brasil.". Erguendo sua espada às margens do Rio Ipiranga, localizado no estado de São Paulo, Pedro então diz "Independência ou Morte", no primeiro ato da Independência do Brasil. A Independência viria a se consolidar nos anos seguintes depois de inúmeras batalhas e acordos diplomáticos.</p>
+                                <p>Precisamos relembrar com humildade da nossa história, reconhecendo os acertos e erros cometidos, sabendo que os nossos Heróis Nacionais também eram seres humanos, dotados de qualidades e defeitos, mas que, por sua bravura e coragem, hoje são reconhecidos como partes fundamentais da história do Brasil.</p>
+                                <p>Apenas um povo que conhece seu passado, conseguirá ter orgulho de pertencer àquela nação, àquele país.</p>
+                                <p>É por isso que a BedRock e O Patriota estão nessa missão, de espalhar a história verdadeira do Brasil, reconhecendo os nossos heróis como seres humanos, que muitas vezes erraram, mas a coragem e o esforço deles prevaleceram e suas memórias devem ser preservadas, pelo bem do Brasil.</p>
+                                <p>Alexandre, Guilherme. "A Independência Do Brasil ocorria neste dia há 201 anos atrás" - 07/09/2023</p>
+                            </div>
+                        </div>
+                        <button class="collapsible collapsible-curiosidades">Curiosidades</button>
+                        <div class="content">
+                            <div class="article">
+                                <div class="article-title">Inteligência Artificial: O Presente e o Futuro da Tecnologia Avançada</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-10.webp" alt="Inteligência Artificial" class="article-image">
+                                <p>A Inteligência Artificial (IA) tem sido uma das áreas mais dinâmicas e transformadoras da tecnologia moderna. De assistentes virtuais a sistemas de recomendação, a IA está remodelando a maneira como interagimos com a tecnologia e o mundo ao nosso redor. Neste artigo, exploramos os avanços mais recentes na IA, destacando as contribuições de líderes do setor como OpenAI, Google, xAI e outras, além de discutir os avanços em modelos de IA de áudio, vídeo e texto.</p>
+                                <h2>OpenAI e ChatGPT</h2>
+                                <p>A OpenAI é uma das organizações mais influentes na pesquisa e desenvolvimento de IA. Fundada em 2015, a OpenAI tem como missão garantir que a IA beneficie toda a humanidade. Um dos produtos mais conhecidos da OpenAI é o ChatGPT, um modelo de linguagem natural que utiliza a arquitetura GPT-4 para gerar texto de forma altamente coerente e contextualmente relevante.</p>
+                                <p>O ChatGPT tem sido utilizado em uma ampla gama de aplicações, desde assistentes virtuais e chatbots até ferramentas de escrita automática e análise de sentimentos. A evolução do GPT-4 trouxe melhorias significativas em termos de compreensão de contexto, geração de texto e capacidade de manter diálogos mais naturais e envolventes.</p>
+                                <h2>Google e Gemini</h2>
+                                <p>O Google, através de sua divisão de inteligência artificial, tem feito avanços significativos com o desenvolvimento do modelo Gemini. Gemini é um sistema de IA avançado que combina a compreensão de linguagem natural com a capacidade de processar grandes volumes de dados em tempo real. Esse modelo é utilizado em diversas aplicações do Google, incluindo o Google Assistente, mecanismos de busca e sistemas de recomendação.</p>
+                                <p>Além disso, o Google investiu pesadamente em datacenters para suportar o processamento massivo de dados necessários para treinar e operar modelos de IA de grande escala. Os datacenters do Google são conhecidos por sua eficiência energética e capacidade de lidar com exabytes de dados diariamente.</p>
+                                <h2>xAI e Grok</h2>
+                                <p>Fundada por Elon Musk, a xAI é uma empresa emergente no campo da IA que visa desenvolver inteligências artificiais que possam entender e resolver problemas complexos de forma autônoma. O projeto Grok é uma das iniciativas mais promissoras da xAI, focado em criar uma IA que possa aprender e adaptar-se continuamente com base em novos dados e experiências.</p>
+                                <p>O Grok representa um avanço significativo no aprendizado contínuo e adaptativo, permitindo que sistemas de IA mantenham-se atualizados com informações em constante mudança e melhorem suas capacidades ao longo do tempo.</p>
+                                <h2>Avanços em Modelos de IA de Áudio, Vídeo e Texto</h2>
+                                <p>Os avanços em IA não se limitam à linguagem natural. Modelos de IA para áudio, vídeo e textos têm mostrado progressos impressionantes nos últimos anos:</p>
+                                <ul>
+                                  <li><strong>Áudio:</strong> Modelos como WaveNet e Jukebox da OpenAI têm revolucionado a síntese de áudio, permitindo a geração de música e fala com alta fidelidade. Esses modelos são utilizados em assistentes virtuais, sistemas de tradução e até na criação de conteúdo musical.</li>
+                                  <li><strong>Vídeo:</strong> O desenvolvimento de modelos como DALL-E e VQ-VAE-2 permitiu a criação de imagens e vídeos a partir de descrições textuais. Esses avanços estão sendo explorados em áreas como design gráfico, produção de filmes e criação de conteúdo multimídia.</li>
+                                  <li><strong>Texto:</strong> Além do ChatGPT, modelos como T5 (Text-To-Text Transfer Transformer) da Google têm sido fundamentais para tarefas de tradução, resumo de texto e análise de sentimentos. Esses modelos têm aplicação em diversas indústrias, incluindo marketing, jornalismo e atendimento ao cliente.</li>
+                                </ul>
+                                <h2>Datacenters: A Espinha Dorsal da IA</h2>
+                                <p>Os datacenters são cruciais para o treinamento e operação de modelos de IA. Empresas como Google, Microsoft e Amazon têm investido bilhões de dólares em infraestrutura de datacenters para suportar a crescente demanda por processamento de IA. Esses centros de dados são equipados com milhares de GPUs e TPUs, permitindo o processamento paralelo de grandes volumes de dados.</p>
+                                <p>A tabela a seguir ilustra alguns dados sobre os datacenters de IA de grandes empresas:</p>
+                                <table>
+                                  <tr>
+                                    <th>Empresa</th>
+                                    <th>Investimento em Datacenters (2023)</th>
+                                    <th>Capacidade de Processamento</th>
+                                    <th>Eficiência Energética</th>
+                                  </tr>
+                                  <tr>
+                                    <td>Google</td>
+                                    <td>$10 bilhões</td>
+                                    <td>ExaFLOPS</td>
+                                    <td>PUE de 1.12</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Microsoft</td>
+                                    <td>$8 bilhões</td>
+                                    <td>ExaFLOPS</td>
+                                    <td>PUE de 1.15</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Amazon</td>
+                                    <td>$9 bilhões</td>
+                                    <td>ExaFLOPS</td>
+                                    <td>PUE de 1.13</td>
+                                  </tr>
+                                </table>
+                                <h2>Impacto da IA na Sociedade</h2>
+                                <p>A inteligência artificial está impactando praticamente todos os aspectos da vida moderna. Desde a automação industrial e diagnósticos médicos até a personalização de conteúdos e melhoria dos serviços ao cliente, a IA está transformando a maneira como vivemos e trabalhamos. Contudo, esses avanços também trazem desafios, como questões de privacidade, ética e o impacto no mercado de trabalho.</p>
+                                <h2>Conclusão</h2>
+                                <p>O campo da inteligência artificial está em constante evolução, com novas descobertas e inovações surgindo a cada dia. Empresas como OpenAI, Google, xAI e outras estão na vanguarda dessa revolução tecnológica, impulsionando os limites do que é possível. Com investimentos contínuos em pesquisa, desenvolvimento e infraestrutura, o futuro da IA promete ser ainda mais excitante e transformador.</p>
+                                <p><strong>#InteligênciaArtificial #IA #OpenAI #ChatGPT #Google #Gemini #xAI #Grok #Datacenters #Tecnologia #Futuro</strong></p>
+                                <p>BedRock™👩‍💻</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">Neuralink: Revolucionando a Interface Cérebro-Máquina</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-11.jpg" alt="Neuralink e Elon Musk" class="article-image">
+                                <p>Neuralink, uma empresa fundada por Elon Musk em 2016, tem como objetivo desenvolver interfaces cérebro-máquina (BCIs) de alta capacidade. A visão da empresa é permitir a comunicação direta entre o cérebro humano e computadores, abrindo possibilidades sem precedentes para o tratamento de doenças neurológicas e a potencial expansão das capacidades cognitivas humanas.</p>
+                                <h2>O Que é Neuralink?</h2>
+                                <p>Neuralink é uma empresa de neurotecnologia que se concentra no desenvolvimento de dispositivos implantáveis no cérebro. Esses dispositivos são projetados para registrar e estimular a atividade cerebral, com aplicações potenciais em uma variedade de campos, desde a medicina até a melhoria das capacidades humanas.</p>
+                                <h2>Princípios de Funcionamento</h2>
+                                <p>O dispositivo principal da Neuralink é um chip, conhecido como "Link", que é implantado no cérebro. Esse chip contém fios ultrafinos, menores que um fio de cabelo humano, que podem ser inseridos no tecido cerebral para captar e transmitir sinais neurais. Os eletrodos conectados a esses fios registram a atividade elétrica do cérebro, permitindo a interface com dispositivos externos.</p>
+                                <h2>Aplicações Médicas</h2>
+                                <p>Uma das principais motivações da Neuralink é tratar condições neurológicas severas. Entre as aplicações médicas potenciais, destacam-se:</p>
+                                <ul>
+                                  <li>Tratamento de doenças neurodegenerativas como Parkinson e Alzheimer</li>
+                                  <li>Recuperação de funções motoras em pacientes com paralisia</li>
+                                  <li>Tratamento de transtornos psiquiátricos como depressão e ansiedade</li>
+                                  <li>Restaurar a visão em pessoas cegas através de estímulos diretos ao córtex visual</li>
+                                </ul>
+                                <h2>Desafios e Avanços</h2>
+                                <p>A criação de uma interface cérebro-máquina funcional enfrenta inúmeros desafios, incluindo a biocompatibilidade dos materiais, a precisão na leitura dos sinais neurais e a segurança dos implantes. Neuralink tem feito progressos significativos nessas áreas, mas ainda há um longo caminho a percorrer.</p>
+                                <h2>Visão Futura</h2>
+                                <p>Elon Musk vislumbra um futuro onde a tecnologia Neuralink pode ser usada para criar uma simbiose com a inteligência artificial, melhorar as capacidades cognitivas humanas e, eventualmente, permitir uma comunicação sem a necessidade de linguagem falada. No entanto, esses objetivos ainda são especulativos e dependem de muitos avanços tecnológicos e científicos.</p>
+                                <h2>Desafios Éticos</h2>
+                                <p>O desenvolvimento de tecnologias como a Neuralink levanta várias questões éticas. Entre as preocupações mais prementes estão a privacidade dos dados neurais, o potencial de desigualdade no acesso à tecnologia e os possíveis impactos na identidade e na autonomia humanas. A capacidade de ler e manipular pensamentos traz uma série de dilemas morais sobre o consentimento e a segurança dos indivíduos.</p>
+                                <h2>Contribuições à Pesquisa Científica</h2>
+                                <p>Além das aplicações práticas, Neuralink também tem contribuído significativamente para a pesquisa científica. Os dados coletados dos implantes podem fornecer insights valiosos sobre o funcionamento do cérebro humano, ajudando os cientistas a entender melhor as bases neurológicas de comportamento, emoções e doenças. Isso pode levar ao desenvolvimento de novos tratamentos e terapias para uma ampla gama de condições neurológicas e psiquiátricas.</p>
+                                <h2>Neuralink no Contexto Global</h2>
+                                <p>A Neuralink não está sozinha em sua busca por avanços na interface cérebro-máquina. Várias outras empresas e instituições de pesquisa ao redor do mundo estão explorando tecnologias similares. A colaboração e a competição nesse campo podem acelerar a inovação e levar a avanços mais rápidos e significativos. A convergência de tecnologias de inteligência artificial, biotecnologia e neurociência promete transformar radicalmente a maneira como interagimos com o mundo e uns com os outros.</p>
+                                <h2>Conclusão</h2>
+                                <p>Neuralink está na vanguarda da neurotecnologia, com o potencial de transformar a medicina e a interação humano-máquina. Embora haja muitos desafios a serem superados, os progressos realizados até agora são promissores. Com a contínua inovação e pesquisa, a visão de Elon Musk para a Neuralink pode muito bem se tornar uma realidade nas próximas décadas.</p>
+                                <p><strong>#Neuralink #ElonMusk #Neurotecnologia #BCI #InterfaceCérebroMáquina #FuturoDaMedicina</strong></p>
+                                <p>BedRock™🧠</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">Starship: O maior e mais poderoso foguete de todos os tempos.</div>
+                                <img src="https://bedrock-media079.pages.dev/media/starship-acervo-bedrock.png" alt="Starship" class="article-image">
+                                <p>Criado pela SpaceX de Elon Musk, o Starship possui dois estágios. O primeiro deles é chamado de Super Heavy e o segundo é o Módulo Starship que irá pousar na Lua e posteriormente em Marte (Se nada mudar).</p>
+                                <p>O Super Heavy é um grande tanque dividido internamente em dois, onde em uma das duas divisas se encontra Oxigênio Líquido (Lox — Oxidante) e no outro o combustível propriamente dito, que é o Metano Líquido. A união do oxidante com o combustível é chamado de propelente e ela acontece nos motores do Super Heavy e posteriormente no Módulo Starship (Segundo Estágio).</p>
+                                <p>O Super Heavy possui 33 Motores Raptors que torna o foguete Starship o mais poderoso do mundo.</p>
+                                <p>O Módulo Starship é composto por 6 Motores Raptors, três deles estão no centro do tanque e servem para a Manobra de Pouso chamada de Suicide Burn, enquanto os outros três, chamados de Raptors Vacuum, estão em torno dos três primeiros e esses, vacuum, serão utilizados no vácuo do espaço. Eles são os responsáveis por colocar o Starship em órbita da Terra e posteriormente acelerar para colocá-lo na rota da Lua ou de Marte.</p>
+                                <p>Para decolar, o Starship inicia uma ordem de ligamento de todos os motores em sequência a uma potência inferior à máxima para evitar turbulências e o desnivelamento do foguete. Após a manobra ser finalizada o foguete é solto da plataforma de lançamento e começa a subir com os seus 33 Raptors. Após atingir o Espaço, o Super Heavy se separa do Módulo, faz uma manobra de retorno e reentra na atmosfera, quando o mesmo estiver próximo à base de onde foi lançado ele começa a desacelerar com alguns de seus Motores Raptors, após isso o Super Heavy será segurado por dois braços de aço o mantendo soerguido até a manutenção para a reutilização. Enquanto isso, o Módulo do Starship liga seus Raptors Vacuum que aceleram até a órbita estabelecida, após isso, um Starship Tanque se acopla ao Starship tripulado para o Reabastecimento em Órbita. Logo após, os Raptors Vacuum são religados e o foguete se dirige para Lua ou Marte. Ao entrar na atmosfera do "Planeta Vermelho" inicia-se a Manobra de Suicide Burn onde o Starship entrará de "Barriga", na horizontal, na atmosfera marciana e por ela será desacelerado até atingir os 500 metros de altitude, onde os três Raptors centrais serão ligados para que o Starship vire para a posição vertical em uma manobra conhecida como Belly flop, que consiste no recolhimento das asas traseiras e a reorientação dos Raptors para baixo. Após isso, uma sequência de desligamento dos Motores será iniciada, desligando um, depois outro e por fim, com apenas um Raptor funcionando, o Starship pousará em solo marciano (Ou lunar, dependendo da missão).</p>
+                                <p>BedRock™👩‍🚀</p>
+                            </div>
+                        </div>
+                        <button class="collapsible collapsible-editorial-bedrock">Editorial BedRock</button>
+                        <div class="content">
+                            <div class="article">
+                                <div class="article-title">Editorial: A Liberdade De Expressão Não Pode Ser Cerceada</div>
+                                <img src="https://bedrock-media079.pages.dev/media/c4f5c1098ab6c06e32549f8f.jpg" alt="Editorial BedRock" class="article-image">
+                                <p>O Brasil é um Estado indiscutivelmente tirânico. Com abusos jurídicos cometidos pelo Supremo Tribunal e pelo Executivo que tem um presidente de esquerda aliado a líderes ditatoriais da América Latina, Rússia e China. O seu presidente não condenou os ataques terroristas do Hamas contra Israel e até condenou o país judeu no Tribunal de Haia por “crimes de guerra”.</p>
+                                <p>O Brasil está enfrentando perseguições contra seus líderes políticos de direita e aqueles que os perseguem usam a falácia de um “Golpe de Estado” para legitimar falsamente suas decisões.</p>
+                                <p>A Liberdade De Expressão está sendo cerceada por aqueles que dizem defender a "Democracia" mas, fazem isso, calando e censurando quem pensa de maneira oposta a eles (Já citados nos parágrafos anteriores). Além disso, as divulgações de documentos do Twitter Files Brazil, reveleram interferências diretas do Ministro Alexandre De Moraes nas Eleições Presidenciais de 2022, com o mesmo pedindo acesso aos dados internos da privados dos usuários, o que é crime, e o banimento de políticos e jornalistas influentes no Brasil, apenas por terem publicado textos e mídias com hashtags que desagradaram o mesmo.</p>
+                                <p>O Mundo e o Brasil, vivem momentos de intensas discussões em torno da regulamentação da mídias sociais, tal debate, deve sim ocorrer, mas a regulamentação da internet pode vir, quase de maneira inequívoca, a censurar ideias, falas e pensamentos opostos aos interesses de poderosos.</p>
+                                <p>Elon Musk, dono do X (Extinto 'Twitter"), enfrentou Alexandre De Moraes e Lula, afirmando que os mesmos agem como ditadores e que X, não executará as ordens de Moraes e do Judiciário Brasileiro, porque elas ferem a Constituição Da República Do Brasil.</p>
+                                <p>Diversos juristas brasileiros, incluindo o jurista Ivis Gandra Martins, concordam com o posicionamentos de Musk sobre defender a Liberdade De Expressão No Brasil e no Mundo, mesmo que isso tenha consequências financeiras e políticas para ele (Elon Musk) e suas empresas</p>
+                                <p>Musk Disse em suas Publicações No X: "Em breve, X publicará tudo o que é exigido por Alexandre De Moraes e como essas solicitações violam a legislação brasileira. Este juiz traiu descaradamente e repetidamente a constituição e o povo do Brasil. Ele deveria renunciar ou sofrer impeachment. Vergonha Alexandre De Moraes, vergonha.", "Estamos levantando todas as restrições. Este juiz aplicou multas pesadas, ameaçou prender nossos funcionários e cortou o acesso ao X no Brasil. Como resultado, provavelmente perderemos todas as receitas no Brasil e teremos que fechar nosso escritório lá. Mas os princípios são mais importantes do que o lucro."</p>
+                                <p>#Brazil #brazilian #Brasil #FreedomSpeech #LiberdadeDeExpressão</p>
+                                <p>BedRock™🗽</p>
+                            </div>
+                            <div class="article">
+                                <div class="article-title">Editorial da BedRock Asset Management e afiliadas.</div>
+                                <img src="https://bedrock-media079.pages.dev/media/artigo-original-14.jpg" alt="Editorial BedRock" class="article-image">
+                                <p>O PL 2630 visa restringir as liberdades individuais e de livre expressão na internet, a desculpa dos parlamentares e do governo Lula é que a PL da Censura ajudaria a acabar com o discurso de ódio e as notícias falsas na internet. A Questão é que no PL 2630 (PL da Censura) não está especificado o que seria considerado discurso de ódio ou desinformação o que abre um perigoso precedente para que o órgão que será formado pelo executivo, caso o Pl seja aprovado, censure indivíduos que apresentem críticas ao governo federal e o Estado brasileiro podendo, inclusive, ser críticas baseadas em fatos mas que o governo considere desinformação já que vai contra alguma política estabelecida.</p>
+                                <p>Além disso, o Pl prevê o acesso a conversas privadas em redes como o WhatsApp, acabando assim com o direito constitucional a privacidade, além de também prever limites para o compartilhamento de links e criação de contas por todos os usuários. Ainda existe a obrigação do compartilhamento com governo, por parte das empresas responsáveis pelas redes sociais, de informações privadas dos usuários, ferindo o direito de resguardo a privacidade do cidadão, direito que junto com a liberdade individual são cláusulas pétrea</p>
+                                <p>De acordo com a Constituição Federal de 1988.</p>
+                                <p>A BedRock Asset Management e suas afiliadas se manifestam contra o Projeto de Lei 2630 ou PL da Censura.</p>
+                                <p>Link PL Da Censura completo: <a href="https://legis.senado.leg.br/sdleg-getter/documento?dm=8110634&disposition=inline" target="_blank">https://legis.senado.leg.br/sdleg-getter/documento?dm=8110634&disposition=inline</a></p>
+                                <p>Link para o placara do PL Da Censura: <a href="https://pldacensura.com" target="_blank">https://pldacensura.com</a></p>
+                                <p>#PL2630Nao #PLdaCensuraNao #PL2630 #CongressoNacional #GovernoLula #Lula</p>
+                                <p>BedRock™🤐</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'economy':
+                case 'news':
+                case 'politics':
+                case 'technology':
+                    PocketNews.mount(sectionContent, section);
+                    break;
+                case 'spirituality':
+                    loadSpiritualityContent(sectionContent);
+                    break;
+                case 'nsfw':
+                    loadNsfwContent(sectionContent);
+                    break;
+                case 'code-generator':
+                    sectionContent.innerHTML = `
+                        <h3>GrandBell MultiBedRock MachineLearning Code Generator</h3>
+                        <div class="code-generator-container">
+                            <input type="text" class="code-input" id="codeInput" placeholder="Digite: 'Gere um código em [linguagem]'">
+                            <button class="generate-button" onclick="generateCode()">Gerar</button>
+                            <div class="code-box"><pre><code id="generatedCode"></code></pre></div>
+                        </div>
+                    `;
+                    document.getElementById('codeInput').addEventListener('keydown', function(event) {
+                        if (event.key === 'Enter') {
+                            event.preventDefault();
+                            generateCode();
+                        }
+                    });
+                    break;
+                case 'market':
+                    sectionContent.innerHTML = `
+                        <h3>GrandBell MultiBedRock Market</h3>
+                        <div class="market-container">
+                            <div class="market-buttons">
+                                <button onclick="fetchMarketData('AAPL')">AAPL</button>
+                                <button onclick="fetchMarketData('GOOGL')">GOOGL</button>
+                                <button onclick="fetchMarketData('AMZN')">AMZN</button>
+                                <button onclick="fetchMarketData('MSFT')">MSFT</button>
+                                <button onclick="fetchMarketData('TSLA')">TSLA</button>
+                                <button onclick="fetchMarketData('NVDA')">NVDA</button>
+                                <button onclick="fetchMarketData('META')">META</button>
+                                <button onclick="fetchMarketData('BRK.B')">BRK.B</button>
+                                <button onclick="fetchMarketData('JPM')">JPM</button>
+                            </div>
+                            <div class="market-search">
+                                <input type="text" id="marketSearch" placeholder="Pesquisar ativo" onkeydown="if(event.key==='Enter') searchMarket()">
+                                <button onclick="searchMarket()">Pesquisar</button>
+                            </div>
+                            <canvas id="stockChart"></canvas>
+                        </div>
+                    `;
+                    break;
+                case 'general-media':
+                    sectionContent.innerHTML = `
+                        <h3>GrandBell MultiBedRock General Media</h3>
+                        <div class="general-media-container">
+                            <div class="tweet-box">
+                                <blockquote class="twitter-tweet" data-theme="dark">
+                                    <p lang="pt" dir="ltr">Chegamos Ao General Chat V5.5 Omni<br><br>O Padrão Omni, foi adotado pelo General Chat a partir da versão 3.0. O Omni, visa desenvolver tecnologias de ponta e incrementar diversas funcionalidades para o AIChat, como Pesquisa Avançada, Cotação De Ativos Financeiros, Códigos, Etc<br><br>BR💻 <a href="https://t.co/yZM0juVFx7">pic.twitter.com/yZM0juVFx7</a></p>
+                                    — BedRock Development™ (@BedRockDev079tm) <a href="https://twitter.com/BedRockDev079tm/status/1860446417900208454?ref_src=twsrc%5Etfw">November 23, 2024</a>
+                                </blockquote>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            showContent();
+            setTimeout(initCollapsibles, 300);
+        }
+// Rotação persistente por categoria: utiliza os menos exibidos antes de repetir.
+const pocketSpiritualCatalog = [{"id":"PHQ8qNn-hVk","title":"4 VERDADES URGENTES SOBRE A MISSÃO DA IGREJA - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/PHQ8qNn-hVk/hqdefault.jpg"},{"id":"QPKNniuC1RE","title":"A CHAVE Para Entender a Bíblia de GÊNESIS A APOCALIPSE | Hernandes Dias Lopes | HDL Podcast","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/QPKNniuC1RE/hqdefault.jpg"},{"id":"kPLIO5HabXo","title":"ACALME A TEMPESTADE DENTRO DE VOCÊ AGORA - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/kPLIO5HabXo/hqdefault.jpg"},{"id":"u9u0FGiB__Y","title":"COMO DORMIR EM PAZ EM TEMPOS DE ANGÚSTIA - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/u9u0FGiB__Y/hqdefault.jpg"},{"id":"4JzQNZQHH50","title":"O Alerta Urgente de Judas Que a Igreja Ignora - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/4JzQNZQHH50/hqdefault.jpg"},{"id":"pV-3Mbs_Q-s","title":"Por Que Deus Não Atende Todas As Suas Orações? | Hernandes Dias Lopes","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/pV-3Mbs_Q-s/hqdefault.jpg"},{"id":"MB9JRj6UNWQ","title":"A Alerta Urgente Contra o Esfriamento Espiritual | Hernandes Dias Lopes","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/MB9JRj6UNWQ/hqdefault.jpg"},{"id":"RVXYjtpLH-c","title":"Como Reagir A Quem Te Faz Mal? (A Lição De Romanos 12) | Hernandes Dias Lopes","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/RVXYjtpLH-c/hqdefault.jpg"},{"id":"DS3x-ku6nBs","title":"A PRESSÃO DO URGENTE VS. O CHAMADO IMPORTANTE - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/DS3x-ku6nBs/hqdefault.jpg"},{"id":"yRhpLnieJQA","title":"O Que Deus Faz no Silêncio ANTES da Vitória (Poucos Entendem) - Hernandes Dias Lopes","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/yRhpLnieJQA/hqdefault.jpg"},{"id":"xkxbxRY4jkU","title":"Como Ser Uma Mulher Aprovada Por Deus (Provérbios 31) | Hernandes Dias Lopes | HDL Podcast","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/xkxbxRY4jkU/hqdefault.jpg"},{"id":"b2VEUEIiE8c","title":"Como VENCER A TENTAÇÃO no deserto - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/b2VEUEIiE8c/hqdefault.jpg"},{"id":"MLqMS1661cE","title":"A Oração que Move os Céus: O Segredo do Profeta Elias - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/MLqMS1661cE/hqdefault.jpg"},{"id":"jsqNGz5XEzI","title":"O CUIDADO QUE DEVEMOS TER COM NOSSAS CRIANÇAS (DIA DAS CRIANÇAS) - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/jsqNGz5XEzI/hqdefault.jpg"},{"id":"2THniFMjJZQ","title":"VOCÊ ESTÁ IGNORANDO ESTE ALERTA DE JESUS? - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/2THniFMjJZQ/hqdefault.jpg"},{"id":"9oue2_p_o1k","title":"NÃO IGNORE ESTE AVISO Antes Que Seja Tarde Demais! - Hernandes Dias Lopes","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/9oue2_p_o1k/hqdefault.jpg"},{"id":"v5pTsO02IpQ","title":"A ORAÇÃO MAIS OUSADA da Bíblia Que Você PRECISA CONHECER - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/v5pTsO02IpQ/hqdefault.jpg"},{"id":"0DOIQhbp6U8","title":"Seu Orgulho Está Destruindo Suas Relações? (A SOLUÇÃO) | Hernandes Dias Lopes | HDL Podcast","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/0DOIQhbp6U8/hqdefault.jpg"},{"id":"GiQ_fQafMtg","title":"Hernandes Dias Lopes: Por Que Nossas Boas Obras Não Podem Nos Salvar?","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/GiQ_fQafMtg/hqdefault.jpg"},{"id":"4OkdEXXHDtQ","title":"COMO COMBATER O BOM COMBATE ATÉ O FIM? - HERNANDES DIAS LOPES","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/4OkdEXXHDtQ/hqdefault.jpg"},{"id":"l7ZXpmyN430","title":"HINOS ABENÇOADOS DA HARPA CRISTÃ QUE RENOVAM A FÉ E TOCAM O CORAÇÃO ❤️","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/l7ZXpmyN430/hqdefault.jpg"},{"id":"VuaUcmGpFsY","title":"BEM-AVENTURANÇA DO CRENTE– Harpa Cristã 126 | Feliz Quem Confia em Deus 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/VuaUcmGpFsY/hqdefault.jpg"},{"id":"4jnzO5-A92E","title":"Hinos de Poder e Vitória | Harpa Cristã que Renova as Forças em dias difíceis 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/4jnzO5-A92E/hqdefault.jpg"},{"id":"lf2hzhZvJkA","title":"Jesus Me Guiará – Harpa Cristã 194 | Quando o Caminho é Difícil, Jesus nos Guia","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/lf2hzhZvJkA/hqdefault.jpg"},{"id":"Vrh_0O4pg8c","title":"Abraão e Seu Sacrifício – Um dos Hinos Mais Tocantes da Harpa Cristã | HC 380","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/Vrh_0O4pg8c/hqdefault.jpg"},{"id":"UKHygC3qupo","title":"Grandes Clássicos da Harpa Cristã | Os Mais Belos Hinos de Todos os Tempos 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/UKHygC3qupo/hqdefault.jpg"},{"id":"GG8M5uzQ_sg","title":"HARPA CRISTÃ COMPLETA | Hinos Inesquecíveis que o Tempo Não Apaga 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/GG8M5uzQ_sg/hqdefault.jpg"},{"id":"T9nUz0OlTLg","title":"Harpa Cristã | Hinos que Restauram a Fé e Tocam o Coração 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/T9nUz0OlTLg/hqdefault.jpg"},{"id":"ccd_PIzk40k","title":"Harpa Cristã | Hinos sobre a Cruz, a Salvação e o Amor de Cristo 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/ccd_PIzk40k/hqdefault.jpg"},{"id":"Fj7fOoeP8qE","title":"A Vinda de Cristo | Hino 312 Harpa Cristã 🙏 Prepare-se, Ele Voltará!","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/Fj7fOoeP8qE/hqdefault.jpg"},{"id":"cBjd_w7zfBw","title":"Navegarei  - 652 Harpa Cristã| Hino de Adoração ao Espírito Santo 🕊️","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/cBjd_w7zfBw/hqdefault.jpg"},{"id":"WI2OHIn9fCk","title":"SOIS BEM-VINDOS, CAMPEÕES DE JEOVÁ (HC 433) | Um Convite à Presença de Deus | Harpa Cristã","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/WI2OHIn9fCk/hqdefault.jpg"},{"id":"NUFVGL_Tgh4","title":"NÃO TEMAS – Harpa Cristã 58 | Jesus Promete: Sempre Contigo Estar🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/NUFVGL_Tgh4/hqdefault.jpg"},{"id":"qZGfWnmJhA0","title":"Eu Creio, SIM! - Hino 59 da Harpa Cristã | Uma Declaração de Fé em Deus","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/qZGfWnmJhA0/hqdefault.jpg"},{"id":"FAarBHnomjM","title":"Harpa Cristã  | 7 hinos para Alegrar e Renovar o Coração 🙏","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/FAarBHnomjM/hqdefault.jpg"},{"id":"SN5eEkK1AFI","title":"Tudo Está Bem – Harpa Cristã 52 | Paz em Meio às Provações 🕊️","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"AyptWhF828s","title":"ANSIEDADE - Hernandes Dias Lopes","kind":"mensagens","handle":"HernandesDiasLopesOficial","author":"Hernandes Dias Lopes","source":"https://www.youtube.com/@HernandesDiasLopesOficial","thumbnail":"https://i.ytimg.com/vi/AyptWhF828s/hqdefault.jpg"},{"id":"112juXzIAEs","title":"O Grande Eu Sou – Hino 84 da Harpa Cristã | A Majestade e o Poder de Deus","kind":"hinos","handle":"Som-da-HarpaCrista","author":"Som da Harpa Cristã","source":"https://www.youtube.com/@Som-da-HarpaCrista","thumbnail":"https://i.ytimg.com/vi/112juXzIAEs/hqdefault.jpg"},{"id":"1uhaAcl2cBc","title":"Hinos da Harpa Cristã – Ressurreição e Vitória ✨","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"cifvtyhARaM","title":"🙏 Jesus Chorou Sobre Jerusalém – Harpa Cristã 461 | Hino Tocante de Amor e Compaixão ❤️","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"ctG8o5awleM","title":"✨ Grandioso És Tu – Harpa Cristã 526 | Um dos Hinos Mais Belos de Louvor e Adoração 🙌","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"wZ_fcGBmezE","title":"Harpa Cristã - 07 Gloriosos Hinos Para Relembrar o Amor de Jesus🙏","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"CypDT2XWFHs","title":"Jesus no Getsêmani – 182 Harpa Cristã | Do Sofrimento à Ressurreição 🙌","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"G-QOX5q0EuI","title":"Eu Era o Culpado… Mas Ele Sofreu por Mim ✝️ Harpa Cristã 465","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"},{"id":"z959nzgXWPU","title":"As Batidas do Martelo | Hino sobre a Crucificação de Jesus | Louvor Profundo","author":"Som da Harpa Cristã","kind":"louvores","source":"https://www.youtube.com/@Som-da-HarpaCrista"}];
+const pocketRotationMemory = new Map();
+function pocketChoose(pool, key, count = 1) {
+    let history = pocketRotationMemory.get(key);
+    if (!history) { try { history = JSON.parse(localStorage.getItem(key)); } catch (_) {} }
+    if (!history || typeof history !== 'object' || Array.isArray(history)) history = {};
+    const choices = pool.map((v,i) => ({v,i,random:Math.random()})).sort((a,b) => (Number(history[a.i]) || 0) - (Number(history[b.i]) || 0) || a.random-b.random).slice(0,count);
+    const tick = Math.max(0,...Object.values(history).map(x => Number.isFinite(Number(x)) ? Number(x) : 0));
+    choices.forEach((x,i)=>history[x.i]=tick+i+1); pocketRotationMemory.set(key,history);
+    try { localStorage.setItem(key,JSON.stringify(history)); } catch (_) {}
+    return choices.map(x=>x.v);
+}
+function pocketEmbedURL(id, autoplay) {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) throw new Error('Identificador de vídeo inválido.');
+    const url = new URL('https://www.youtube.com/embed/' + id);
+    url.searchParams.set('playsinline', '1');
+    url.searchParams.set('autoplay', autoplay ? '1' : '0');
+    // Usa a origem real; origin não substitui o cabeçalho Referer.
+    if (/^https?:$/.test(location.protocol) && location.origin !== 'null') url.searchParams.set('origin', location.origin);
+    return url.href;
+}
+function pocketVideoFrame(id, autoplay = false) {
+    if (location.protocol === 'file:') {
+        return '<p role="status">Para reproduzir os vídeos dentro do app neste computador, abra Abrir-BedRock.cmd, que acompanha o código. No Google Sites, use o HTML incorporado normalmente.</p>';
+    }
+    return '<iframe width="100%" height="315" style="height:auto;aspect-ratio:16/9;border:0" src="' + pocketEmbedURL(id, autoplay).replace(/&/g, '&amp;') + '" title="Reprodutor de vídeo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>';
+}
+function openPocketVideo(id) {
+    document.getElementById('youtubePlayer').innerHTML = pocketVideoFrame(id, true);
+    document.getElementById('myModal').style.display = 'flex';
+}
+
+function loadSpiritualityContent(sectionContent) {
+    const passages = [
+        ['Salmo 23:1','O Senhor é o meu pastor; nada me faltará.','O cuidado de Deus','Reserve um momento para agradecer pelos cuidados que você recebeu hoje.'],
+        ['Mateus 5:9','Bem-aventurados os pacificadores, porque eles serão chamados filhos de Deus.','Construir a paz','Uma conversa paciente pode interromper um ciclo de ressentimento. Procure compreender antes de responder.'],
+        ['Salmo 46:1','Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.','Abrigo nas dificuldades','Pedir ajuda também é um gesto de coragem. Você pode compartilhar suas preocupações com alguém de confiança.'],
+        ['1 Coríntios 13:4','O amor é sofredor, é benigno.','Praticar a bondade','Escolha uma atitude concreta de cuidado por alguém, sem esperar recompensa.'],
+        ['Mateus 6:34','Não vos inquieteis, pois, pelo dia de amanhã.','Viver o presente','Cuide da tarefa que está ao seu alcance hoje. Dê um passo de cada vez.'],
+        ['Salmo 119:105','Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.','Encontrar direção','Leia devagar, reflita e procure uma maneira simples de aplicar o que aprendeu.'],
+        ['Romanos 12:12','Alegrai-vos na esperança, sede pacientes na tribulação, perseverai na oração.','Perseverança','Nem toda mudança aparece imediatamente. Reconheça também o valor dos pequenos progressos.'],
+        ['Provérbios 15:1','A resposta branda desvia o furor.','Escutar com calma','Faça uma pausa antes de responder quando estiver irritado. A serenidade pode abrir espaço para entendimento.']
+    ];
+    const p=pocketChoose(passages,'pocket-reflections-v3')[0];
+    const hymn=pocketChoose(pocketSpiritualCatalog.filter(v=>v.kind==='hinos'),'pocket-hymns-v3')[0];
+    const selected=[...pocketChoose(pocketSpiritualCatalog.filter(v=>v.kind==='louvores'),'pocket-worship-v3',2),...pocketChoose(pocketSpiritualCatalog.filter(v=>v.kind==='mensagens'),'pocket-sermons-v3',2)];
+    sectionContent.innerHTML='<h3>Trecho Bíblico do Dia</h3><p><strong>'+p[1]+'</strong><br><em>'+p[0]+'</em></p><h3>Hino da Harpa Cristã</h3><p id="pocket-hymn-title"></p>'+pocketVideoFrame(hymn.id)+'<h3>Mensagem de Jesus</h3><p>Reflita sobre a palavra e pratique o amor ao próximo.</p><h3>Conto Inspirador</h3><p><strong>'+p[2]+'</strong></p><p>'+p[3]+'</p><button class="collapsible">Mais Conteúdo Espiritual</button><div class="content"><div class="video-thumbnails" id="spiritual-videos"></div></div>';
+    sectionContent.querySelector('#pocket-hymn-title').textContent=hymn.title;
+    const gallery=sectionContent.querySelector('#spiritual-videos');
+    selected.forEach(v=>{const card=document.createElement('div');card.className='video-thumbnail';card.dataset.videoId=v.id;const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';img.alt=v.title;img.loading='lazy';const title=document.createElement('p');title.textContent=v.title;card.append(img,title);gallery.appendChild(card);});
+    initCollapsibles();
+}
+// Catálogo único e ciclo de vida exclusivo da seção +18.
+const PocketAdult = (() => {
+    const eroticTexts = [
+        "<p>Em meio à penumbra sedutora, corpos se entrelaçam em uma dança de desejos e segredos. A pele quente se encontra com toques suaves, revelando um universo de sensações que só a paixão pode proporcionar.</p>\r\n         <p>Cada suspiro é um convite para mergulhar na intensidade dos prazeres proibidos, onde o erotismo se transforma em arte e cada instante é eternizado na memória dos amantes.</p>",
+        "<p>Os lábios se encontram em um beijo ardente, enquanto as mãos exploram cada curva, cada centímetro de pele exposta. O desejo cresce a cada toque, a cada respiração entrecortada, prometendo uma noite de êxtase sem fim.</p>\r\n         <p>O quarto se torna um santuário de prazer, onde os gemidos ecoam como uma sinfonia de luxúria, e o tempo parece parar, capturado na intensidade do momento.</p>",
+        "<p>Ele a colocou de quatro, abrindo suas nádegas com força. O pau grosso pressionou o anel apertado do seu cu, entrando devagar até estar completamente enterrado. Ela gemia alto enquanto ele metia fundo, esticando seu cuzinho guloso com estocadas brutais.</p>\r\n         <p>O sexo anal virou uma foda selvagem: ele puxava o cabelo dela e socava sem parar, enchendo aquele cu quente de porra grossa até escorrer pelas coxas.</p>",
+        "<p>Deitada de pernas abertas, ela sentia os dedos dele entrarem um a um na boceta encharcada. Quando o punho inteiro deslizou para dentro, ela gritou de prazer. O fisting vaginal a fazia gozar sem parar, o braço dele entrando e saindo, abrindo sua buceta ao limite.</p>\r\n         <p>Depois ele virou ela e enfiou o punho no cu, fisting anal profundo enquanto ela se contorcia, o buraco piscando e apertando o braço dele inteiro.</p>",
+        "<p>Ela se agachou sobre o rosto dele, o cuzinho bem aberto. Com um gemido, soltou um belo cagão quente e macio direto na boca aberta. Ele lambeu tudo, engolindo pedaços de merda enquanto masturbava o pau duro, louco de tesão.</p>\r\n         <p>O scat play ficou ainda mais sujo: ele esfregou a merda nos peitos dela, depois enfiou o pau no cu cagado e fodeu forte, misturando merda e porra em uma bagunça nojenta e deliciosa.</p>",
+        "<p>Ele mijou direto na boca dela, o jato quente de xixi dourado descendo pela garganta enquanto ela engolia avidamente. Depois ela abriu as pernas e mijou na cara dele, o chuveiro dourado encharcando seu rosto e cabelo.</p>\r\n         <p>Golden shower completo: eles se rolaram no mijo, fodendo molhados, lambendo xixi um do outro enquanto gozavam.</p>",
+        "<p>Dois paus grossos entraram ao mesmo tempo no cu dela, double anal esticando o buraco ao máximo. Ela gritava de prazer enquanto os dois metiam fundo, rasgando seu cuzinho até ele ficar vermelho e aberto.</p>\r\n         <p>Quando tiraram, o cu dela ficou um buraco enorme, piscando e escorrendo porra dos dois.</p>",
+        "<p>O punho dele entrava e saía do cu dela com facilidade depois de horas de fisting anal. O buraco estava enorme, vermelho, brilhando de lubrificante e porra. Ela pedia mais, querendo o braço inteiro até o cotovelo.</p>",
+        "<p>Ela cagou em cima do pau dele, cobrindo toda a rola de merda quente. Depois sentou e cavalgou, sentindo a merda esmagando entre os corpos enquanto ele metia no cu sujo.</p>"
+    ];
+    const refreshDelay = 15000;
+    let host = null;
+    let textContainer = null;
+    let intervalId = null;
+    let fadeTimeoutId = null;
+    let lastTextIndex = -1;
+    let pageSuspended = false;
+
+    function isMounted() {
+        const content = document.getElementById('content');
+        return Boolean(host && host.isConnected && textContainer &&
+            textContainer.isConnected && host.contains(textContainer) &&
+            content && content.dataset.section === 'nsfw' && content.contains(host));
+    }
+
+    function isActive() {
+        const content = document.getElementById('content');
+        const chatPanel = document.getElementById('aigeneralchat-panel');
+        return isMounted() && !pageSuspended && !document.hidden &&
+            !content.hidden && !content.classList.contains('hidden') &&
+            (!chatPanel || chatPanel.hidden);
+    }
+
+    function clearFade() {
+        if (fadeTimeoutId !== null) {
+            clearTimeout(fadeTimeoutId);
+            fadeTimeoutId = null;
+        }
+        if (textContainer) textContainer.style.opacity = '1';
+    }
+
+    function stop() {
+        if (intervalId !== null) {
+            clearInterval(intervalId);
+            intervalId = null;
+        }
+        clearFade();
+    }
+
+    function renderText(animate) {
+        if (!isMounted()) return;
+        clearFade();
+        // Escolhe entre os demais textos para não repetir o anterior.
+        let index = Math.floor(Math.random() * (eroticTexts.length - (lastTextIndex >= 0 ? 1 : 0)));
+        if (lastTextIndex >= 0 && index >= lastTextIndex) index += 1;
+        lastTextIndex = index;
+        // Conteúdo estático fornecido pelo usuário, preservado sem reescrita.
+        textContainer.innerHTML = eroticTexts[index];
+        const reducedMotion = typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (animate && !reducedMotion) {
+            textContainer.style.transition = 'opacity 1.2s ease';
+            textContainer.style.opacity = '0';
+            fadeTimeoutId = setTimeout(() => {
+                fadeTimeoutId = null;
+                if (isActive()) textContainer.style.opacity = '1';
+            }, 100);
+        }
+    }
+
+    function syncLifecycle() {
+        if (!isActive()) {
+            stop();
+            if (!isMounted()) {
+                host = null;
+                textContainer = null;
+            }
+            return;
+        }
+        if (intervalId === null) {
+            intervalId = setInterval(() => {
+                if (!isActive()) { syncLifecycle(); return; }
+                renderText(true);
+            }, refreshDelay);
+        }
+    }
+
+    function mount(sectionContent) {
+        if (!sectionContent) return;
+        stop();
+        host = sectionContent;
+        sectionContent.innerHTML = `
+            <h3>Conteúdo +18</h3>
+            <div class="nsfw-container">
+                <div class="nsfw-item" id="erotic-text-container">
+                    <h4>Texto Erótico</h4>
+                    <div id="erotic-text-inner" aria-live="polite" aria-atomic="true"></div>
+                </div>
+                <div class="nsfw-item">
+                    <h4>Vídeo Erótico</h4>
+                    <iframe src="https://www.xvideos.com/embedframe/75873681" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+            <button type="button" onclick="reloadNsfwContent()" style="margin-top:15px;padding:12px 24px;background:#ef4444;color:white;border:none;border-radius:12px;cursor:pointer;font-weight:600;">Recarregar Texto Erótico</button>
+        `;
+        textContainer = sectionContent.querySelector('#erotic-text-inner');
+        renderText(false);
+        syncLifecycle();
+    }
+
+    function reload() {
+        if (!isActive()) return;
+        stop();
+        renderText(true);
+        // Recomeça a contagem sem remontar os cards nem interromper o vídeo.
+        syncLifecycle();
+    }
+
+    // Um único observador por página; nenhuma inscrição é criada ao reabrir +18.
+    // Captura saída, Voltar, substituição do conteúdo e abertura do AIGeneralChat.
+    const lifecycleObserver = new MutationObserver(syncLifecycle);
+    const content = document.getElementById('content');
+    const sectionContent = document.getElementById('section-content');
+    if (content) lifecycleObserver.observe(content, {
+        attributes: true, attributeFilter: ['class', 'data-section', 'hidden']
+    });
+    if (sectionContent) lifecycleObserver.observe(sectionContent, { childList: true });
+    function observeChatPanel() {
+        const panel = document.getElementById('aigeneralchat-panel');
+        if (panel) lifecycleObserver.observe(panel, {
+            attributes: true, attributeFilter: ['hidden']
+        });
+        syncLifecycle();
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', observeChatPanel, { once: true });
+    } else observeChatPanel();
+    document.addEventListener('visibilitychange', syncLifecycle);
+    window.addEventListener('pagehide', () => { pageSuspended = true; stop(); });
+    window.addEventListener('pageshow', () => { pageSuspended = false; syncLifecycle(); });
+    return { mount, reload };
+})();
+
+function loadNsfwContent(sectionContent) { PocketAdult.mount(sectionContent); }
+function reloadNsfwContent() { PocketAdult.reload(); }
+
+let ultimoPedido = '';
+let contadorPedido = 0;
+        function generateCode() {
+            const codeInput = document.getElementById('codeInput').value.toLowerCase();
+            const generatedCode = document.getElementById('generatedCode');
+            let codeOutput = '';
+            if (codeInput === ultimoPedido) {
+                contadorPedido++;
+            } else {
+                ultimoPedido = codeInput;
+                contadorPedido = 0;
+            }
+            if (codeInput.includes('gere um código em html')) {
+                const htmlCodigos = [
+                    '<!DOCTYPE html>\n<html lang="pt-br">\n<head>\n <meta charset="UTF-8">\n <title>Formulário</title>\n <style>\n body { font-family: Arial; }\n .form { max-width: 400px; margin: 20px auto; }\n </style>\n</head>\n<body>\n <div class="form">\n <h2>Cadastro</h2>\n <form>\n <label for="nome">Nome:</label><br>\n <input type="text" id="nome" name="nome"><br>\n <label for="email">Email:</label><br>\n <input type="email" id="email" name="email"><br>\n <input type="submit" value="Enviar">\n </form>\n </div>\n</body>\n</html>',
+                    '<!DOCTYPE html>\n<html lang="pt-br">\n<head>\n <meta charset="UTF-8">\n <title>Menu Navegação</title>\n <style>\n nav { background: #333; padding: 10px; }\n ul { list-style: none; display: flex; }\n li { margin: 0 15px; }\n a { color: white; text-decoration: none; }\n a:hover { color: #ff0; }\n </style>\n</head>\n<body>\n <nav>\n <ul>\n <li><a href="#home">Home</a></li>\n <li><a href="#sobre">Sobre</a></li>\n <li><a href="#contato">Contato</a></li>\n </ul>\n </nav>\n</body>\n</html>',
+                    '<!DOCTYPE html>\n<html lang="pt-br">\n<head>\n <meta charset="UTF-8">\n <title>Tabela</title>\n <style>\n table { border-collapse: collapse; width: 50%; margin: 20px auto; }\n th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }\n th { background: #f2f2f2; }\n </style>\n</head>\n<body>\n <table>\n <tr>\n <th>Nome</th>\n <th>Idade</th>\n </tr>\n <tr>\n <td>João</td>\n <td>25</td>\n </tr>\n <tr>\n <td>Maria</td>\n <td>30</td>\n </tr>\n </table>\n</body>\n</html>',
+                    '<!DOCTYPE html>\n<html lang="pt-br">\n<head>\n <meta charset="UTF-8">\n <title>Galeria</title>\n <style>\n .gallery { display: flex; flex-wrap: wrap; gap: 10px; }\n img { width: 200px; border-radius: 5px; }\n </style>\n</head>\n<body>\n <h1>Galeria de Imagens</h1>\n <div class="gallery">\n <img src="img1.jpg" alt="Imagem 1">\n <img src="img2.jpg" alt="Imagem 2">\n <img src="img3.jpg" alt="Imagem 3">\n </div>\n</body>\n</html>'
+                ];
+                codeOutput = htmlCodigos[contadorPedido % htmlCodigos.length];
+            } else if (codeInput.includes('gere um código em python')) {
+                const pythonCodigos = [
+                    'import random\n\nclass JogoAdivinhacao:\n def __init__(self):\n self.numero = random.randint(1, 100)\n self.tentativas = 0\n\n def jogar(self):\n while True:\n try:\n chute = int(input("Chute um número (1-100): "))\n self.tentativas += 1\n if chute == self.numero:\n print(f"Parabéns! Acertou em {self.tentativas} tentativas!")\n break\n elif chute < self.numero:\n print("Tá baixo, sobe mais!")\n else:\n print("Tá alto, desce aí!")\n except ValueError:\n print("Número inválido, tenta de novo!")\n\njogo = JogoAdivinhacao()\njogo.jogar()',
+                    'class Calculadora:\n def somar(self, a, b):\n return a + b\n def subtrair(self, a, b):\n return a - b\n def multiplicar(self, a, b):\n return a * b\n def dividir(self, a, b):\n if b == 0:\n return "Divisão por zero, sério?"\n return a / b\n\ndef main():\n calc = Calculadora()\n while True:\n op = input("Operação (+, -, *, /) ou \'sair\': ").lower()\n if op == "sair":\n print("Tchau, até a próxima conta!")\n break\n try:\n a, b = map(float, input("Digite dois números (ex: 5 3): ").split())\n if op == "+": print(f"Resultado: {calc.somar(a, b)}")\n elif op == "-": print(f"Resultado: {calc.subtrair(a, b)}")\n elif op == "*": print(f"Resultado: {calc.multiplicar(a, b)}")\n elif op == "/": print(f"Resultado: {calc.dividir(a, b)}")\n except ValueError:\n print("Entrada inválida, tenta de novo!")\n\nmain()',
+                    'class ListaTarefas:\n def __init__(self):\n self.tarefas = []\n\n def adicionar(self, tarefa):\n self.tarefas.append({"tarefa": tarefa, "concluida": False})\n print(f"Tarefa \'{tarefa}\' adicionada!")\n\n def concluir(self, indice):\n if 0 <= indice < len(self.tarefas):\n self.tarefas[indice]["concluida"] = True\n print("Tarefa concluída!")\n else:\n print("Índice inválido!")\n\n def listar(self):\n for i, t in enumerate(self.tarefas):\n status = "✔" if t["concluida"] else "✘"\n print(f"{i}. {t[\'tarefa\']} [{status}]")\n\nlista = ListaTarefas()\nlista.adicionar("Comprar leite")\nlista.adicionar("Estudar Python")\nlista.concluir(0)\nlista.listar()',
+                    'def fibonacci(n):\n sequencia = [0, 1]\n while len(sequencia) < n:\n sequencia.append(sequencia[-1] + sequencia[-2])\n return sequencia\n\ndef main():\n try:\n termos = int(input("Quantos termos de Fibonacci você quer? "))\n if termos <= 0:\n print("Digite um número positivo, por favor!")\n else:\n print("Sequência de Fibonacci:", fibonacci(termos))\n except ValueError:\n print("Isso não é um número, né? Tenta de novo!")\n\nif __name__ == "__main__":\n main()'
+                ];
+                codeOutput = pythonCodigos[contadorPedido % pythonCodigos.length];
+            } else if (codeInput.includes('gere um código em javascript')) {
+                const jsCodigos = [
+                    'class Calculadora {\n constructor() {\n this.resultado = 0;\n }\n somar(a, b) {\n this.resultado = a + b;\n return this.resultado;\n }\n subtrair(a, b) {\n this.resultado = a - b;\n return this.resultado;\n }\n}\n\nconst calc = new Calculadora();\nconst num1 = parseFloat(prompt("Digite o primeiro número:"));\nconst num2 = parseFloat(prompt("Digite o segundo número:"));\nconsole.log("Soma:", calc.somar(num1, num2));\nconsole.log("Subtração:", calc.subtrair(num1, num2));',
+                    'const canvas = document.createElement("canvas");\ncanvas.width = 400;\ncanvas.height = 400;\ndocument.body.appendChild(canvas);\nconst ctx = canvas.getContext("2d");\nlet x = 50, y = 50, speed = 5;\n\ndocument.addEventListener("keydown", (e) => {\n switch (e.key) {\n case "ArrowUp": y -= speed; break;\n case "ArrowDown": y += speed; break;\n case "ArrowLeft": x -= speed; break;\n case "ArrowRight": x += speed; break;\n }\n});\n\nfunction draw() {\n ctx.clearRect(0, 0, canvas.width, canvas.height);\n ctx.fillStyle = "red";\n ctx.fillRect(x, y, 20, 20);\n requestAnimationFrame(draw);\n}\ndraw();',
+                    'let tempo = 0, rodando = false, intervalo;\nfunction formatarTempo(seg) {\n const min = Math.floor(seg / 60);\n const sec = seg % 60;\n return `${min.toString().padStart(2, "0")}:${sec.toString().padStart(2, "0")}`;\n}\n\nfunction iniciar() {\n if (!rodando) {\n rodando = true;\n intervalo = setInterval(() => {\n tempo++;\n console.log(formatarTempo(tempo));\n }, 1000);\n }\n}\nfunction parar() {\n clearInterval(intervalo);\n rodando = false;\n}\niniciar();\nsetTimeout(parar, 5000);',
+                    'const listaTarefas = [];\nfunction adicionarTarefa() {\n const tarefa = prompt("Digite uma tarefa:");\n if (tarefa) {\n listaTarefas.push({ texto: tarefa, concluida: false });\n console.log("Tarefa adicionada:", listaTarefas);\n }\n}\nfunction listarTarefas() {\n console.log("Tarefas:", listaTarefas.map((t, i) => `${i + 1}. ${t.texto} [${t.concluida ? "✔" : "✘"}]`));\n}\nadicionarTarefa();\nadicionarTarefa();\nlistarTarefas();'
+                ];
+                codeOutput = jsCodigos[contadorPedido % jsCodigos.length];
+            } else if (codeInput.includes('gere um código em java')) {
+                const javaCodigos = [
+                    'public class ContaBancaria {\n private double saldo;\n private String titular;\n\n public ContaBancaria(String titular) {\n this.titular = titular;\n this.saldo = 0.0;\n }\n\n public void depositar(double valor) {\n if (valor > 0) {\n saldo += valor;\n System.out.println("Depósito de " + valor + " realizado. Saldo: " + saldo);\n }\n }\n\n public void sacar(double valor) {\n if (valor <= saldo) {\n saldo -= valor;\n System.out.println("Saque de " + valor + " realizado. Saldo: " + saldo);\n } else {\n System.out.println("Saldo insuficiente!");\n }\n }\n\n public static void main(String[] args) {\n ContaBancaria conta = new ContaBancaria("João");\n conta.depositar(500);\n conta.sacar(200);\n }\n}',
+                    'import java.util.Random;\nimport java.util.Scanner;\n\npublic class JogoAdivinhacao {\n private int numero;\n private int tentativas;\n\n public JogoAdivinhacao() {\n this.numero = new Random().nextInt(100) + 1;\n this.tentativas = 0;\n }\n\n public void jogar() {\n Scanner sc = new Scanner(System.in);\n while (true) {\n System.out.print("Chute um número (1-100): ");\n int chute = sc.nextInt();\n tentativas++;\n if (chute == numero) {\n System.out.println("Acertou em " + tentativas + " tentativas!");\n break;\n } else if (chute < numero) {\n System.out.println("Tá baixo!");\n } else {\n System.out.println("Tá alto!");\n }\n }\n sc.close();\n }\n\n public static void main(String[] args) {\n new JogoAdivinhacao().jogar();\n }\n}',
+                    'import java.util.ArrayList;\n\npublic class ListaCompras {\n private ArrayList<String> itens;\n\n public ListaCompras() {\n this.itens = new ArrayList<>();\n }\n\n public void adicionar(String item) {\n itens.add(item);\n System.out.println("Adicionado: " + item);\n }\n\n public void remover(int indice) {\n if (indice >= 0 && indice < itens.size()) {\n System.out.println("Removido: " + itens.remove(indice));\n } else {\n System.out.println("Índice inválido!");\n }\n }\n\n public void listar() {\n for (int i = 0; i < itens.size(); i++) {\n System.out.println(i + ". " + itens.get(i));\n }\n }\n\n public static void main(String[] args) {\n ListaCompras lista = new ListaCompras();\n lista.adicionar("Arroz");\n lista.adicionar("Feijão");\n lista.remover(0);\n lista.listar();\n }\n}',
+                    'public class Ordenacao {\n public static void bubbleSort(int[] array) {\n int n = array.length;\n for (int i = 0; i < n - 1; i++) {\n for (int j = 0; j < n - i - 1; j++) {\n if (array[j] > array[j + 1]) {\n int temp = array[j];\n array[j] = array[j + 1];\n array[j + 1] = temp;\n }\n }\n }\n }\n\n public static void main(String[] args) {\n int[] numeros = {64, 34, 25, 12, 22, 11, 90};\n bubbleSort(numeros);\n System.out.print("Array ordenado: ");\n for (int num : numeros) {\n System.out.print(num + " ");\n }\n }\n}'
+                ];
+                codeOutput = javaCodigos[contadorPedido % javaCodigos.length];
+            } else if (codeInput.includes('gere um código em cpp') || codeInput.includes('c++')) {
+                const cppCodigos = [
+                    '#include <iostream>\n#include <vector>\nusing namespace std;\n\nclass ListaTarefas {\nprivate:\n vector<string> tarefas;\npublic:\n void adicionar(string tarefa) {\n tarefas.push_back(tarefa);\n cout << "Tarefa \\"" << tarefa << "\\" adicionada!\\n";\n }\n void listar() {\n cout << "Tarefas:\\n";\n for (int i = 0; i < tarefas.size(); i++) {\n cout << i + 1 << ". " << tarefas[i] << "\\n";\n }\n }\n};\n\nint main() {\n ListaTarefas lista;\n lista.adicionar("Estudar C++");\n lista.adicionar("Fazer café");\n lista.listar();\n return 0;\n}',
+                    '#include <iostream>\nusing namespace std;\n\nclass Calculadora {\npublic:\n double somar(double a, double b) { return a + b; }\n double subtrair(double a, double b) { return a - b; }\n double multiplicar(double a, double b) { return a * b; }\n double dividir(double a, double b) {\n if (b == 0) {\n cout << "Divisão por zero, sério?\\n";\n return 0;\n }\n return a / b;\n }\n};\n\nint main() {\n Calculadora calc;\n double a, b;\n cout << "Digite dois números: ";\n cin >> a >> b;\n cout << "Soma: " << calc.somar(a, b) << "\\n";\n cout << "Subtração: " << calc.subtrair(a, b) << "\\n";\n cout << "Multiplicação: " << calc.multiplicar(a, b) << "\\n";\n cout << "Divisão: " << calc.dividir(a, b) << "\\n";\n return 0;\n}',
+                    '#include <iostream>\nusing namespace std;\n\nvoid preencherMatriz(int matriz[3][3]) {\n for (int i = 0; i < 3; i++) {\n for (int j = 0; j < 3; j++) {\n cout << "Digite valor [" << i << "][" << j << "]: ";\n cin >> matriz[i][j];\n }\n }\n}\n\nvoid exibirMatriz(int matriz[3][3]) {\n for (int i = 0; i < 3; i++) {\n for (int j = 0; j < 3; j++) {\n cout << matriz[i][j] << " ";\n }\n cout << "\\n";\n }\n}\n\nint main() {\n int matriz[3][3];\n preencherMatriz(matriz);\n cout << "Matriz:\\n";\n exibirMatriz(matriz);\n return 0;\n}',
+                    '#include <iostream>\nusing namespace std;\n\nint fatorial(int n) {\n if (n <= 1) return 1;\n return n * fatorial(n - 1);\n}\n\nint main() {\n int num;\n cout << "Digite um número para calcular o fatorial: ";\n cin >> num;\n if (num < 0) {\n cout << "Número negativo não tem fatorial, né?\\n";\n } else {\n cout << "Fatorial de " << num << " é " << fatorial(num) << "\\n";\n }\n return 0;\n}'
+                ];
+                codeOutput = cppCodigos[contadorPedido % cppCodigos.length];
+            } else if (codeInput.includes('gere um código em c')) {
+                const cCodigos = [
+                    '#include <stdio.h>\n#define LINHAS 3\n#define COLUNAS 3\n\nvoid preencherMatriz(int matriz[LINHAS][COLUNAS]) {\n for (int i = 0; i < LINHAS; i++) {\n for (int j = 0; j < COLUNAS; j++) {\n printf("Digite o valor [%d][%d]: ", i, j);\n scanf("%d", &matriz[i][j]);\n }\n }\n}\n\nint main() {\n int matriz[LINHAS][COLUNAS];\n preencherMatriz(matriz);\n printf("Matriz preenchida:\\n");\n for (int i = 0; i < LINHAS; i++) {\n for (int j = 0; j < COLUNAS; j++) {\n printf("%d ", matriz[i][j]);\n }\n printf("\\n");\n }\n return 0;\n}',
+                    '#include <stdio.h>\n#include <stdlib.h>\n\nstruct No {\n int dado;\n struct No* proximo;\n};\n\nvoid inserir(struct No** cabeca, int valor) {\n struct No* novo = (struct No*)malloc(sizeof(struct No));\n novo->dado = valor;\n novo->proximo = *cabeca;\n *cabeca = novo;\n}\n\nvoid exibir(struct No* cabeca) {\n struct No* atual = cabeca;\n while (atual != NULL) {\n printf("%d -> ", atual->dado);\n atual = atual->proximo;\n }\n printf("NULL\\n");\n}\n\nint main() {\n struct No* lista = NULL;\n inserir(&lista, 10);\n inserir(&lista, 20);\n inserir(&lista, 30);\n exibir(lista);\n return 0;\n}',
+                    '#include <stdio.h>\n#include <stdlib.h>\n#include <time.h>\n\nint main() {\n srand(time(NULL));\n int numero = rand() % 100 + 1, chute, tentativas = 0;\n printf("Adivinhe o número (1-100)!\\n");\n while (1) {\n printf("Seu chute: ");\n scanf("%d", &chute);\n tentativas++;\n if (chute == numero) {\n printf("Acertou em %d tentativas!\\n", tentativas);\n break;\n } else if (chute < numero) {\n printf("Tá baixo!\\n");\n } else {\n printf("Tá alto!\\n");\n }\n }\n return 0;\n}',
+                    '#include <stdio.h>\n\nint ehPrimo(int num) {\n if (num <= 1) return 0;\n for (int i = 2; i * i <= num; i++) {\n if (num % i == 0) return 0;\n }\n return 1;\n}\n\nint main() {\n int num;\n printf("Digite um número: ");\n scanf("%d", &num);\n if (ehPrimo(num)) {\n printf("%d é primo!\\n", num);\n } else {\n printf("%d não é primo.\\n", num);\n }\n return 0;\n}'
+                ];
+                codeOutput = cCodigos[contadorPedido % cCodigos.length];
+            } else if (codeInput.includes('gere um código em ruby')) {
+                const rubyCodigos = [
+                    'class JogoAdivinhacao\n def initialize\n @numero = rand(1..100)\n @tentativas = 0\n end\n\n def jogar\n loop do\n print "Chute um número (1-100): "\n chute = gets.to_i\n @tentativas += 1\n if chute == @numero\n puts "Acertou em #{@tentativas} tentativas!"\n break\n elsif chute < @numero\n puts "Tá baixo!"\n else\n puts "Tá alto!"\n end\n end\n end\nend\n\nJogoAdivinhacao.new.jogar',
+                    'class ListaTarefas\n def initialize\n @tarefas = []\n end\n\n def adicionar(tarefa)\n @tarefas << { texto: tarefa, concluida: false }\n puts "Tarefa \'#{tarefa}\' adicionada!"\n end\n\n def concluir(indice)\n @tarefas[indice][:concluida] = true if @tarefas[indice]\n end\n\n def listar\n @tarefas.each_with_index { |t, i| puts "#{i}. #{t[:texto]} [#{t[:concluida] ? \'✔\' : \'✘\'}]" }\n end\nend\n\nlista = ListaTarefas.new\nlista.adicionar("Estudar Ruby")\nlista.adicionar("Fazer café")\nlista.concluir(0)\nlista.listar',
+                    'class Calculadora\n def initialize\n @resultado = 0\n end\n\n def somar(a, b)\n @resultado = a + b\n puts "Soma: #{@resultado}"\n end\n\n def subtrair(a, b)\n @resultado = a - b\n puts "Subtração: #{@resultado}"\n end\n\n def multiplicar(a, b)\n @resultado = a * b\n puts "Multiplicação: #{@resultado}"\n end\nend\n\ncalc = Calculadora.new\ncalc.somar(5, 3)\ncalc.subtrair(10, 4)\ncalc.multiplicar(6, 2)',
+                    'class Calculadora\n def initialize\n @resultado = 0\n end\n def somar(a, b)\n @resultado = a + b\n puts "Soma: #{@resultado}"\n end\n def multiplicar(a, b)\n @resultado = a * b\n puts "Multiplicação: #{@resultado}"\n end\nend\n\ncalc = Calculadora.new\ncalc.somar(5, 3)\ncalc.multiplicar(4, 6)'
+                ];
+                codeOutput = rubyCodigos[contadorPedido % rubyCodigos.length];
+            } else if (codeInput.includes('gere um código em php')) {
+                const phpCodigos = [
+                    '<?php\nif ($_SERVER["REQUEST_METHOD"] == "POST") {\n $nome = $_POST["nome"];\n $email = $_POST["email"];\n echo "Nome: $nome<br>Email: $email";\n}\n?>\n<!DOCTYPE html>\n<html>\n<body>\n <form method="post" action="">\n Nome: <input type="text" name="nome"><br>\n Email: <input type="email" name="email"><br>\n <input type="submit" value="Enviar">\n </form>\n</body>\n</html>',
+                    '<?php\nclass CarrinhoCompras {\n private $itens = [];\n public function adicionar($produto, $preco) {\n $this->itens[] = ["produto" => $produto, "preco" => $preco];\n echo "Adicionado: $produto - R$$preco<br>";\n }\n public function total() {\n $soma = array_sum(array_column($this->itens, "preco"));\n echo "Total: R$$soma";\n }\n}\n\n$carrinho = new CarrinhoCompras();\n$carrinho->adicionar("Camisa", 50);\n$carrinho->adicionar("Calça", 80);\n$carrinho->total();',
+                    '<?php\nclass Calculadora {\n private $resultado;\n public function __construct() {\n $this->resultado = 0;\n }\n public function somar($a, $b) {\n $this->resultado = $a + $b;\n return $this->resultado;\n }\n public function subtrair($a, $b) {\n $this->resultado = $a - $b;\n return $this->resultado;\n }\n}\n\n$calc = new Calculadora();\necho "Soma: " . $calc->somar(5, 3) . "<br>";\necho "Subtração: " . $calc->subtrair(10, 2);',
+                    '<?php\nclass CarrinhoCompras {\n private $itens = [];\n public function adicionar($produto, $preco) {\n $this->itens[] = ["produto" => $produto, "preco" => $preco];\n echo "Adicionado: $produto - R$$preco\\n";\n }\n public function total() {\n $soma = array_sum(array_column($this->itens, "preco"));\n echo "Total: R$$soma";\n }\n}\n\n$carrinho = new CarrinhoCompras();\n$carrinho->adicionar("Camisa", 50);\n$carrinho->adicionar("Calça", 80);\n$carrinho->total();'
+                ];
+                codeOutput = phpCodigos[contadorPedido % phpCodigos.length];
+            } else if (codeInput.includes('gere um código em go')) {
+                const goCodigos = [
+                    'package main\nimport "fmt"\n\ntype ListaTarefas struct {\n tarefas []string\n}\n\nfunc (l *ListaTarefas) adicionar(tarefa string) {\n l.tarefas = append(l.tarefas, tarefa)\n fmt.Println("Tarefa adicionada:", tarefa)\n}\n\nfunc (l ListaTarefas) listar() {\n for i, t := range l.tarefas {\n fmt.Printf("%d. %s\\n", i+1, t)\n }\n}\n\nfunc main() {\n lista := ListaTarefas{}\n lista.adicionar("Comprar pão")\n lista.adicionar("Estudar Go")\n lista.listar()\n}',
+                    'package main\nimport "fmt"\n\ntype Calculadora struct {}\n\nfunc (c Calculadora) somar(a, b float64) float64 {\n return a + b\n}\nfunc (c Calculadora) subtrair(a, b float64) float64 {\n return a - b\n}\n\nfunc main() {\n calc := Calculadora{}\n fmt.Println("Soma:", calc.somar(5.5, 3.2))\n fmt.Println("Subtração:", calc.subtrair(10, 4))\n}',
+                    'package main\nimport (\n "fmt"\n "math/rand"\n "time"\n)\n\nfunc main() {\n rand.Seed(time.Now().UnixNano())\n numero := rand.Intn(100) + 1\n var chute int\n tentativas := 0\n for {\n fmt.Print("Chute um número (1-100): ")\n fmt.Scan(&chute)\n tentativas++\n if chute == numero {\n fmt.Printf("Acertou em %d tentativas!\\n", tentativas)\n break\n } else if chute < numero {\n fmt.Println("Tá baixo!")\n } else {\n fmt.Println("Tá alto!")\n }\n }\n}',
+                    'package main\nimport "fmt"\n\ntype Pessoa struct {\n Nome string\n Idade int\n}\n\nfunc (p Pessoa) apresentar() string {\n return fmt.Sprintf("Oi, eu sou %s e tenho %d anos!", p.Nome, p.Idade)\n}\n\nfunc main() {\n pessoa := Pessoa{Nome: "Carlos", Idade: 30}\n fmt.Println(pessoa.apresentar())\n}'
+                ];
+                codeOutput = goCodigos[contadorPedido % goCodigos.length];
+            } else if (codeInput.includes('gere um código em rust')) {
+                const rustCodigos = [
+                    'use rand::Rng;\nuse std::io;\n\nfn main() {\n let numero = rand::thread_rng().gen_range(1..=100);\n let mut tentativas = 0;\n loop {\n println!("Chute um número (1-100):");\n let mut chute = String::new();\n io::stdin().read_line(&mut chute).expect("Erro ao ler");\n let chute: i32 = match chute.trim().parse() {\n Ok(num) => num,\n Err(_) => continue,\n };\n tentativas += 1;\n if chute == numero {\n println!("Acertou em {} tentativas!", tentativas);\n break;\n } else if chute < numero {\n println!("Tá baixo!");\n } else {\n println!("Tá alto!");\n }\n }\n}',
+                    'struct ListaTarefas {\n tarefas: Vec<String>,\n}\n\nimpl ListaTarefas {\n fn new() -> ListaTarefas {\n ListaTarefas { tarefas: Vec::new() }\n }\n fn adicionar(&mut self, tarefa: String) {\n self.tarefas.push(tarefa);\n println!("Tarefa adicionada!");\n }\n fn listar(&self) {\n for (i, tarefa) in self.tarefas.iter().enumerate() {\n println!("{}. {}", i + 1, tarefa);\n }\n }\n}\n\nfn main() {\n let mut lista = ListaTarefas::new();\n lista.adicionar("Estudar Rust".to_string());\n lista.adicionar("Fazer café".to_string());\n lista.listar();\n}',
+                    'struct Calculadora {\n resultado: f64,\n}\n\nimpl Calculadora {\n fn new() -> Calculadora {\n Calculadora { resultado: 0.0 }\n }\n fn somar(&mut self, a: f64, b: f64) -> f64 {\n self.resultado = a + b;\n self.resultado\n }\n fn subtrair(&mut self, a: f64, b: f64) -> f64 {\n self.resultado = a - b;\n self.resultado\n }\n}\n\nfn main() {\n let mut calc = Calculadora::new();\n println!("Soma: {}", calc.somar(5.5, 3.2));\n println!("Subtração: {}", calc.subtrair(10.0, 4.0));\n}',
+                    'struct Retangulo {\n largura: u32,\n altura: u32,\n}\n\nimpl Retangulo {\n fn area(&self) -> u32 {\n self.largura * self.altura\n }\n}\n\nfn main() {\n let ret = Retangulo { largura: 30, altura: 50 };\n println!("Área do retângulo: {}", ret.area());\n}'
+                ];
+                codeOutput = rustCodigos[contadorPedido % rustCodigos.length];
+            } else {
+                codeOutput = 'Digite "gere um código em [linguagem]" pra ver exemplos! Temos HTML (formulário/menu/tabela/galeria), Python (jogo/calculadora/lista/fibonacci), JS (calculadora/jogo/cronometro/tarefas), Java (banco/jogo/lista/ordenação), C (matriz/lista/jogo/primo), C++ (lista/calculadora/matriz/fatorial), Ruby (jogo/lista/calculadora), PHP (formulario/carrinho/calculadora), Go (lista/calculadora/jogo/pessoa), Rust (jogo/lista/calculadora/retangulo)...';
+            }
+            generatedCode.textContent = codeOutput;
+        }
+        let marketChart = null;
+        function fetchMarketData(symbol) {
+            fetch(`https://bedrock-pocket-market.whiteblock079.workers.dev/daily?symbol=${encodeURIComponent(symbol.trim())}`)
+                .then(res => res.json())
+                .then(data => {
+                    const series = data['Time Series (Daily)'];
+                    if (!series) return;
+                    const dates = Object.keys(series).slice(0, 30).reverse();
+                    const prices = dates.map(d => parseFloat(series[d]['4. close']));
+                    if (marketChart) marketChart.destroy();
+                    marketChart = new Chart(document.getElementById('stockChart'), {
+                        type: 'line',
+                        data: { labels: dates, datasets: [{ label: symbol, data: prices, borderColor: '#22c55e' }] },
+                        options: { responsive: true }
+                    });
+                });
+        }
+        function searchMarket() {
+            const symbol = document.getElementById('marketSearch').value.toUpperCase();
+            if (symbol) fetchMarketData(symbol);
+        }
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+            document.getElementById('youtubePlayer').innerHTML = '';
+        }
+        function updateContent() {
+            const group = document.getElementById('content').dataset.section;
+            PocketNews.mount(document.getElementById('highlights-container'), 'highlights', true);
+            if (PocketNews.isNews(group)) PocketNews.mount(document.getElementById('section-content'), group, true);
+            else if (group === 'spirituality') loadSpiritualityContent(document.getElementById('section-content'));
+            else if (group === 'nsfw') reloadNsfwContent();
+        }
+        window.onload = () => {
+            let savedTheme = 'dark'; try { savedTheme = localStorage.getItem('theme') || 'dark'; } catch (_) {}
+            setTheme(savedTheme);
+            loadHighlights();
+        };
+        document.addEventListener('click', e => {
+            if (e.target.closest('.video-thumbnail')) {
+                const thumb = e.target.closest('.video-thumbnail');
+                const all = Array.from(thumb.parentElement.children);
+                window.videoIds = all.map(t => t.dataset.videoId);
+                window.currentIndex = all.indexOf(thumb);
+                openPocketVideo(thumb.dataset.videoId);
+            }
+        });
+    </script>
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+<!-- BEGIN BEDROCK AIGENERALCHAT PANEL -->
+<section id="aigeneralchat-panel" role="dialog" aria-modal="true" aria-labelledby="aigeneralchat-title" hidden>
+    <div class="aigeneralchat-phone">
+        <div class="aigeneralchat-topbar">
+            <button type="button" id="aigeneralchat-back" class="aigeneralchat-back" aria-label="Voltar ao BedRock Pocket" title="Voltar ao BedRock Pocket">←</button>
+            <strong id="aigeneralchat-title">AIGeneralChat</strong>
+        </div>
+        <div class="aigeneralchat-frame-wrap">
+            <p class="aigeneralchat-loading" id="aigeneralchat-loading" role="status">Abrindo AIGeneralChat…</p>
+            <iframe id="aigeneralchat-frame" title="AIGeneralChat — conversa e ferramentas" allow="clipboard-read; clipboard-write; microphone; camera; autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+<script>
+/* O iframe mantém o documento, scripts e configurações do chat independentes. */
+(function () {
+    'use strict';
+    const panel = document.getElementById('aigeneralchat-panel');
+    const frame = document.getElementById('aigeneralchat-frame');
+    const back = document.getElementById('aigeneralchat-back');
+    const trigger = document.getElementById('aigeneralchat-button');
+    const loading = document.getElementById('aigeneralchat-loading');
+    const originalOpenSection = window.openSection;
+    let loaded = false;
+    let waitingForDocument = false;
+    let previousFocus;
+    let previousOverflow;
+    let ownsHistory = false;
+    let previousHistoryState = null;
+    let previousHistoryURL = '';
+    let visibleEmbedRect = null;
+
+    function fitViewport() {
+        if (panel.hidden) return;
+        const viewport = window.visualViewport;
+        // Mantém o campo de mensagem acima do teclado virtual, inclusive no iOS.
+        let height = viewport ? viewport.height : window.innerHeight;
+        let top = viewport ? viewport.offsetTop : 0;
+        if (visibleEmbedRect && visibleEmbedRect.height > 160) {
+            const clippedTop = Math.max(0, visibleEmbedRect.top);
+            // A navegação fixa do Google Sites pode cobrir o início da incorporação.
+            const navigationInset = clippedTop > 1 ? 44 : 0;
+            top = Math.max(top, clippedTop + navigationInset);
+            height = Math.min(height, visibleEmbedRect.height - navigationInset);
+        }
+        panel.style.height = height + 'px';
+        panel.style.top = top + 'px';
+        panel.style.bottom = 'auto';
+    }
+
+    function loadChat() {
+        if (loaded) return;
+        // A função openSection já pode existir enquanto o JSON incorporado
+        // ainda está chegando ao navegador. Aguarda o documento completo.
+        if (document.readyState === 'loading') {
+            if (!waitingForDocument) {
+                waitingForDocument = true;
+                document.addEventListener('DOMContentLoaded', function () {
+                    waitingForDocument = false;
+                    if (!panel.hidden) loadChat();
+                }, { once: true });
+            }
+            return;
+        }
+        frame.src = 'https://bedrockdevelopment.github.io/grandbell-market/pocket-omni.html?v=fb6d646';
+        loaded = true;
+    }
+
+    function show(pushHistory) {
+        if (!panel.hidden) return;
+        previousFocus = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        panel.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        fitViewport();
+        if (!loaded) {
+            loading.hidden = false;
+            loadChat();
+        }
+        if (pushHistory) {
+            try {
+                previousHistoryState = history.state;
+                previousHistoryURL = location.href;
+                history.pushState(Object.assign({}, history.state, { bedrockAIGeneralChat: true }), '', '#AIGeneralChat');
+                ownsHistory = true;
+            } catch (_) { ownsHistory = false; }
+        }
+        back.focus({ preventScroll: true });
+    }
+
+    function hide(returnHome = true) {
+        if (panel.hidden) return;
+        panel.hidden = true;
+        document.body.style.overflow = previousOverflow || '';
+        trigger.setAttribute('aria-expanded', 'false');
+        if (returnHome) {
+            // Volta à página inicial do Pocket sem desmontar o documento do chat.
+            closeContent();
+            window.scrollTo(0, 0);
+            trigger.focus({ preventScroll: true });
+        } else if (previousFocus && previousFocus.isConnected) {
+            previousFocus.focus({ preventScroll: true });
+        }
+        // O iframe permanece montado: voltar e reabrir conserva a conversa e anexos.
+    }
+
+    function close(returnHome = true) {
+        hide(returnHome);
+        // O histórico também inclui as navegações dos iframes. Percorrê-lo aqui
+        // pode reabrir um quadro vazio ou sair da incorporação do Pocket.
+        // Retira apenas a marca do chat da entrada atual, sem navegar a página.
+        try {
+            if ((history.state && history.state.bedrockAIGeneralChat) || location.hash === '#AIGeneralChat') {
+                let state = previousHistoryState;
+                let url = previousHistoryURL;
+                if (!ownsHistory || !url) {
+                    state = Object.assign({}, history.state);
+                    delete state.bedrockAIGeneralChat;
+                    url = location.pathname + location.search;
+                }
+                history.replaceState(state, '', url);
+            }
+        } catch (_) { /* O retorno visual independe da permissão para alterar o histórico. */ }
+        ownsHistory = false;
+    }
+
+    window.openSection = function (section) {
+        if (section === 'aigeneralchat') { show(true); return; }
+        if (!panel.hidden) close(false);
+        return originalOpenSection.apply(this, arguments);
+    };
+    back.addEventListener('click', function () { close(); });
+    frame.addEventListener('load', function () {
+        if (!loaded) return;
+        loading.hidden = true;
+        try {
+            frame.contentDocument.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') { event.preventDefault(); close(); }
+            });
+        } catch (_) { /* A política de arquivos locais pode limitar o acesso ao iframe. */ }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (panel.hidden) return;
+        if (event.key === 'Escape') { event.preventDefault(); close(); }
+        if (event.key === 'Tab' && event.shiftKey && document.activeElement === back) {
+            event.preventDefault(); frame.focus();
+        }
+    });
+    document.addEventListener('focusin', function (event) {
+        if (!panel.hidden && !panel.contains(event.target)) back.focus({ preventScroll: true });
+    });
+    window.addEventListener('popstate', function (event) {
+        ownsHistory = false;
+        if (event.state && event.state.bedrockAIGeneralChat) show(false);
+        else hide();
+    });
+    window.addEventListener('resize', fitViewport);
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', fitViewport);
+        window.visualViewport.addEventListener('scroll', fitViewport);
+    }
+    // A altura atribuída à incorporação pode ser maior que a tela do celular.
+    // O observador informa o recorte visível sem ler a página de outra origem.
+    if (window.top !== window && typeof IntersectionObserver === 'function') {
+        const probe = document.createElement('div');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:fixed;inset:0;pointer-events:none;visibility:hidden;z-index:-1;';
+        document.body.appendChild(probe);
+        new IntersectionObserver(function (entries) {
+            const entry = entries[0];
+            visibleEmbedRect = entry && entry.isIntersecting ? entry.intersectionRect : null;
+            fitViewport();
+        }, { threshold: Array.from({ length: 101 }, function (_, i) { return i / 100; }) }).observe(probe);
+    }
+    if (location.hash === '#AIGeneralChat') {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { show(false); }, { once: true });
+        else show(false);
+    }
+})();
+</script>
+<!-- END BEDROCK AIGENERALCHAT PANEL -->
+
+<!-- BEGIN AIGENERALCHAT EMBEDDED DOCUMENT -->
+<!-- AIGeneralChat: publicado no GitHub Pages da BedRock. -->
+<!-- END AIGENERALCHAT EMBEDDED DOCUMENT -->
+</body>
+</html>
