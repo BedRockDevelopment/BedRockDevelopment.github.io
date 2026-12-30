@@ -181,7 +181,7 @@ function convert(t,w,p,d){
  let img=el('img','convert-preview');img.alt='Imagem importada';img.classList.add('hidden');imageBox.append(img);
  let fileInfo=el('p','muted','Nenhuma imagem selecionada.');imageBox.append(fileInfo);
  let file=null,image=null,format='image/png',quality=.92,width=0,height=0;
- let controls=row(imageBox);btn(controls,'Importar imagem',()=>pick('image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml',async f=>{if(!f)return;let cap=PREMIUM?100:25;if(f.size>cap*1024*1024)throw Error('Arquivo excede '+cap+' MB.');let u=URL.createObjectURL(f),i=new Image();try{i.src=u;await i.decode();file=f;image=i;width=i.naturalWidth;height=i.naturalHeight;i.alt=f.name;img.src=u;img.classList.remove('hidden');fileInfo.textContent=f.name+' · '+width+' × '+height+' px';widthField.value=width;heightField.value=height;if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);img.dataset.url=u;}catch(e){URL.revokeObjectURL(u);throw Error('Imagem não suportada pelo navegador.')}}));
+ let controls=row(imageBox);btn(controls,'Importar imagem',()=>pick('image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml',async f=>{if(!f)return;let cap=PREMIUM?100:25;if(f.size>cap*1024*1024)throw Error('Arquivo excede '+cap+' MB.');try{let u=await readData(f),i=await loadImage(u);file=f;image=i;width=i.naturalWidth;height=i.naturalHeight;img.src=u;img.classList.remove('hidden');fileInfo.textContent=f.name+' · '+width+' × '+height+' px';widthField.value=Math.min(width,limit);heightField.value=Math.min(height,limit);}catch(e){throw Error('Imagem não suportada pelo navegador.')}}));
  select(controls,'Formato', [['image/png','PNG'],['image/jpeg','JPEG'],['image/webp','WebP']],format,v=>format=v);
  let size=row(imageBox),limit=PREMIUM?4096:1920;
  let widthField=field(size,'Largura (px)',0,v=>width=v,'number',{min:1,max:limit}),heightField=field(size,'Altura (px)',0,v=>height=v,'number',{min:1,max:limit});
@@ -195,7 +195,7 @@ function convert(t,w,p,d){
  btn(dataRow,'Converter dados',()=>{out.value=transformData(source.value,mode);mutate(x=>{x.source=source.value;x.mode=mode},false)});dataBox.append(out);
  btn(dataBox,'Baixar resultado',()=>{let v=transformData(source.value,mode);out.value=v;download(safeName(state.name)+(mode==='json-csv'?'.csv':'.json'),v,mode==='json-csv'?'text/csv':'application/json')});
  hint(p,'A conversão de imagens é feita em Canvas. A conversão CSV considera vírgula como separador e cabeçalho na primeira linha. GIF animado e SVG são convertidos em imagem estática quando suportados.');
- let prev=cleanup;cleanup=()=>{if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);prev()};
+ let prev=cleanup;cleanup=()=>{prev()};
 }
 
 const renderers={Id:ideas,Mg:(...a)=>assets(...a,false),Bg:(...a)=>assets(...a,true),Mt:montage,Vx:graphics,Ph:graphics,Sx:sfx,Vc:graphics,Mo:graphics,Gm:game,Ds:graphics,St:studio,Dc:docs,Sh:sheets,Sl:slides,Pd:pdf,'3D':three,Cd:code,Ai:devAI,Cv:convert};
