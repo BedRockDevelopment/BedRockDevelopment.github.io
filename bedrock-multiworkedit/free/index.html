@@ -34,12 +34,15 @@ html,body{height:100%;margin:0;overflow:hidden;color-scheme:dark;scrollbar-color
 @media(max-width:300px){.card{flex:0 0 182px;width:182px;height:222px;margin:10px}}
 
 .ai-panel textarea{min-height:76px}.ai-panel pre{max-height:330px;overflow:auto;padding:10px;background:#0c1015;border:1px solid #3a424e;border-radius:7px}.ai-panel .row input{flex:1;min-width:110px}.convert-preview{max-height:260px;max-width:100%;object-fit:contain;margin:8px auto;display:block}.convert-output{width:100%;min-height:150px;font-family:Consolas,monospace}
-/* BedRock identity: faceted rock mark + separate wordmark, not an outlined tile. */
-.logo,.brand .logo{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;width:auto;height:26px;min-width:39px;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
-.logo .brand-mark{display:block;flex:none;width:13px;height:15px;background:var(--accent);clip-path:polygon(50% 0,100% 30%,83% 81%,35% 100%,0 62%,13% 18%);position:relative}
+/* BedRock faceted signature in a compact, rounded square. */
+.logo,.brand .logo{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:34px;height:34px;min-width:34px;overflow:hidden;background:rgba(var(--rgb),.13);border:1px solid var(--accent);border-radius:7px;box-shadow:none;padding:2px;isolation:isolate}
+.logo .brand-mark{display:block;flex:none;width:12px;height:12px;background:var(--accent);clip-path:polygon(50% 0,100% 30%,83% 81%,35% 100%,0 62%,13% 18%);position:relative}
 .logo .brand-mark:after{content:"";position:absolute;inset:0;background:#0006;clip-path:polygon(50% 0,62% 55%,83% 81%,35% 100%,42% 48%,13% 18%)}
-.logo .monogram,.brand .logo .monogram{font:800 14px/1 Arial,sans-serif;letter-spacing:.1px;color:var(--accent);border-bottom:1px solid currentColor;padding:2px 1px;white-space:nowrap}
-.card:hover .logo{border:0;box-shadow:none}
+.logo .monogram,.brand .logo .monogram{font:800 12px/1 Arial,sans-serif;letter-spacing:.1px;color:var(--accent);border:0;padding:0;white-space:nowrap}
+.card:hover .logo{border-color:var(--accent);box-shadow:0 0 7px rgba(var(--rgb),.28)}
+.brand .logo{width:32px;height:32px;min-width:32px;border-radius:6px}
+.brand .logo .brand-mark{width:11px;height:11px}
+.brand .logo .monogram{font-size:11px}
 </style></head>
 <body><main id="modal"><h1>BedRock MultiWork Edit</h1><div class="edition" id="edition"></div><div class="cards" id="cards"></div></main><main id="editor" class="hidden"><header class="bar"><button id="home">← Plataformas</button><span class="brand" id="brand"></span><button id="undo">↶ Desfazer</button><button id="redo">↷ Refazer</button><button id="save">Salvar</button><button id="full">Tela cheia</button><span class="status" id="status"></span></header><div class="layout"><aside id="tools"></aside><section class="workspace" id="work"></section><aside id="props"></aside></div></main><div id="notice" class="hidden" role="status"></div><input type="file" id="picker" class="file"><script>
 'use strict';
@@ -52,19 +55,19 @@ const modules=[
 ['Vx','VFX','Composição visual, máscaras, efeitos e camadas.','147,112,219','#c5a8ff'],
 ['Ph','Photo','Tratamento de imagens, filtros, recortes e desenho.','0,191,225','#59e1ff'],
 ['Sx','SFX','Edição de áudio, mixagem, equalização e voz.','3,187,133','#62edbd'],
-['Vc','Vector','Ilustrações, logos e elementos gráficos vetoriais.','255,223,0','#ffdf6a'],
+['Vc','Vector','Ilustrações, logos e elementos gráficos vetoriais.','146,215,37','#c5f77d'],
 ['Mo','Motion','Animações, movimentos e keyframes.','242,79,0','#ff996c'],
 ['Gm','Game','Crie cenários, personagens e jogos digitais.','255,0,0','#ff8290'],
 ['Ds','Design','Banners, cartazes e materiais publicitários.','255,0,127','#ff86bf'],
 ['St','Studio','Criação multimídia integrada e projetos da suíte.','71,74,81','#ced6e6'],
 ['Dc','Docs','Documentos de texto, formatação e impressão.','46,112,227','#a2bdff'],
-['Sh','Sheets','Planilhas, cálculos, tabelas e gráficos.','26,153,91','#95e6ad'],
-['Sl','Slides','Apresentações, slides e exportação visual.','230,106,49','#ffbe96'],
-['Pd','PDF','Leia, organize, combine e manipule documentos PDF.','218,62,62','#ff9d9d'],
-['3D','3D','Modelos tridimensionais e visualização de objetos.','114,122,219','#b9c3ff'],
+['Sh','Sheets','Planilhas, cálculos, tabelas e gráficos.','17,108,27','#86d995'],
+['Sl','Slides','Apresentações, slides e exportação visual.','222,153,108','#ffceb2'],
+['Pd','PDF','Leia, organize, combine e manipule documentos PDF.','227,96,113','#ffb2b9'],
+['3D','3D','Modelos tridimensionais e visualização de objetos.','97,91,224','#a9a3ff'],
 ['Cd','Code','Código-fonte, edição e pré-visualização.','40,155,208','#86dfff'],
-['Ai','DevAI','Programação assistida por IA, revisão, criação e prévia de código.','70,110,230','#9bbcff'],
-['Cv','Convert','Conversão de imagens, redimensionamento e transformação de CSV/JSON.','13,164,150','#80e9d5']];
+['Ai','DevAI','Programação assistida por IA, revisão, criação e prévia de código.','199,207,167','#edf5c4'],
+['Cv','Convert','Conversão de imagens, redimensionamento e transformação de CSV/JSON.','11,100,112','#79d9e3']];
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}, clone=x=>JSON.parse(JSON.stringify(x)), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let all={projects:{},assets:[],archives:{}}, current='', state=null, history=[], future=[], timer, noticeTimer, db, cleanup=()=>{}, selection=0;
 const status=t=>{$('status').textContent=t};function notify(t){$('notice').textContent=t;$('notice').classList.remove('hidden');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').classList.add('hidden'),3500)}
@@ -258,6 +261,18 @@ $('edition').textContent=EDITION+' · Suíte de criação e produtividade';
 for(let m of modules){let b=el('button','card');b.type='button';b.style.setProperty('--rgb',m[3]);b.style.setProperty('--accent',m[4]);b.append(makeLogo(m),cardName(m),el('span','description',m[2]),el('span','open','Abrir plataforma ↗'));b.setAttribute('aria-label','BedRock MultiWork Edit '+m[1]);b.onclick=()=>open(m[0]);$('cards').append(b)}
 $('home').onclick=goHome;$('undo').onclick=()=>undo();$('redo').onclick=()=>undo(true);$('save').onclick=()=>{saveNow();notify(db?'Salvamento solicitado':'Armazenamento indisponível')};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('editor').requestFullscreen()}catch{notify('Tela cheia indisponível nesta incorporação.')}};document.addEventListener('keydown',e=>{if(!current)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();document.activeElement?.blur();saveNow()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){e.preventDefault();undo(e.shiftKey)}});window.addEventListener('pagehide',saveNow);
 document.querySelectorAll('.card').forEach(b=>b.disabled=true);initDB().then(()=>status('Salvo localmente')).catch(()=>notify('Armazenamento local não disponível nesta incorporação; exporte os projetos.')).finally(()=>document.querySelectorAll('.card').forEach(b=>b.disabled=false));
+
+// Best-effort deterrent within the embedded app. Browser-level DevTools,
+// network requests and source viewing cannot be prevented by a static page.
+function isEditableControl(target){return !!target?.closest?.('input,textarea,select,[contenteditable="true"],audio,video')}
+document.addEventListener('keydown',function bedrockInspectionDeterrent(e){
+ const key=String(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
+ const inspect=key==='f12'||(mod&&e.shiftKey&&['i','j','c','k'].includes(key))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(key))||(mod&&!e.shiftKey&&!e.altKey&&key==='u'&&!isEditableControl(e.target));
+ if(inspect){e.preventDefault();e.stopImmediatePropagation();}
+},true);
+document.addEventListener('contextmenu',function bedrockContextDeterrent(e){
+ if(!isEditableControl(e.target)&&e.target?.closest?.('#modal,#editor'))e.preventDefault();
+},true);
 </script></body></html>
 
 
